@@ -772,6 +772,12 @@ label.tg2 input:checked+i::after{left:24px}
 .v2-ft.ph i{display:none}
 .v2-ft.img{font-size:20px}
 
+.v2-ib2.spin i{animation:v2spin .8s linear infinite}
+@keyframes v2spin{to{transform:rotate(360deg)}}
+
+.v2-ctl .v2-cnt{margin-right:8px;white-space:nowrap}
+.v2-ctl .v2-sc2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+
 </style>
 <script>
 (function(){
@@ -2815,7 +2821,7 @@ function previewImport(bi,list,skipped){
   }
 const upd_=()=>{save();renderData();renderAll()};
 
-const APPV='v2 beta 22';
+const APPV='v2 beta 23';
 $('appV').textContent=APPV;
 $('appUpd').onclick=async()=>{
   if(NATIVE){toast('Memeriksa pembaruan…');await apkCheck(true);return}
@@ -3456,6 +3462,13 @@ const later=()=>{clearTimeout(S.timer);S.timer=setTimeout(runSearch,100)};
 /* ---------- indeks ---------- */
 const trees=()=>(D.folders||[]).filter(f=>!f.nosearch).map(f=>f.tree);
 async function status(){try{S.st=await NATIVE.idxStatus();S.unsupported=false}catch(e){S.unsupported=/not implemented|unimplemented/i.test(String(e&&e.message||e));S.st=null}return S.st}
+async function rescan(manual){
+  const b=g('v2frs');if(b)b.classList.add('spin');
+  let ok=false;try{ok=await startScan(true)}catch(e){}
+  if(ok)poll();
+  if(manual)toast(ok?'Mencari file baru…':'Belum ada folder atau izin untuk dipindai');
+  setTimeout(()=>{const x=g('v2frs');if(x)x.classList.remove('spin')},900);
+  return ok}
 async function startScan(force){
   const st=await status();if(!st)return false;
   const all=D.find.all&&st.allFiles;
@@ -3486,14 +3499,14 @@ function shell(){
   g('v2fin').innerHTML=`<div class="v2-rctop"><button class="v2-ibk" data-fx="back" aria-label="Kembali">${fa('chevron-left')}</button><b>Cari lampiran</b></div>
   <div class="v2-sf">${fa('magnifying-glass')}<input id="v2fq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari nama file" aria-label="Cari nama file"></div>
   <div class="v2-tr" role="group" aria-label="Jenis file">${TYPES.map(t=>`<button class="v2-tb" data-type="${t[0]}" aria-label="${t[1]}">${fa(t[2])}<small>${t[1]}</small></button>`).join('')}</div>
-  <div class="v2-ctl"><span class="v2-cnt" id="v2fcnt"></span><span class="v2-sc2" id="v2fsc"></span><button class="v2-ib2" data-fx="scope" aria-label="Cakupan pencarian">${fa('mobile-screen')}${fa('chevron-down')}</button><button class="v2-ib2" data-fx="filter" aria-label="Filter">${fa('sliders')}</button><button class="v2-ib2" data-fx="dir" id="v2fdir" aria-label="Urutan">${fa('arrow-down')}</button></div>
+  <div class="v2-ctl"><span class="v2-cnt" id="v2fcnt"></span><span class="v2-sc2" id="v2fsc"></span><button class="v2-ib2" data-fx="scope" aria-label="Cakupan pencarian">${fa('mobile-screen')}${fa('chevron-down')}</button><button class="v2-ib2" data-fx="filter" aria-label="Filter">${fa('sliders')}</button><button class="v2-ib2" data-fx="dir" id="v2fdir" aria-label="Urutan">${fa('arrow-down')}</button><button class="v2-ib2" data-fx="rescan" id="v2frs" aria-label="Segarkan: cari file baru">${fa('rotate')}</button></div>
   <div id="v2fban"></div><div class="v2-list" id="v2flist"></div><div class="mut" id="v2fhint" style="margin-top:8px"></div>`;
   const q=g('v2fq');q.value=S.q;q.oninput=()=>{S.q=q.value;later()}}
 function renderTypes(){document.querySelectorAll('#v2fin [data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===S.type))}
 function renderCtl(){
   const n=S.items.length,filt=!!(S.size||S.date||S.sort!=='auto');
   g('v2fcnt').textContent=S.unsupported?'':(S.q||S.type!=='all'||S.size||S.date?`${n}${n>=300?'+':''} file`:'Terbaru');
-  g('v2fsc').textContent=S.scope==='all'&&S.st&&S.st.allFiles&&D.find.all?'Seluruh HP':'Folder pilihan';
+  g('v2fsc').textContent=S.scope==='all'&&S.st&&S.st.allFiles&&D.find.all?'Semua HP':'Folder';
   g('v2fin').querySelector('[data-fx=filter]').classList.toggle('on',filt);
   g('v2fdir').innerHTML=fa(S.dir==='desc'?'arrow-down':'arrow-up');g('v2fdir').setAttribute('aria-label',S.dir==='desc'?'Urutan: terbaru dulu (ketuk untuk terlama)':'Urutan: terlama dulu (ketuk untuk terbaru)')}
 function renderBanner(){
@@ -3622,6 +3635,7 @@ root.addEventListener('click',async e=>{
   if(a==='perm'){permDialog();return}
   if(a==='folders'){D.find.all=false;save();S.scope='folders';await startScan(true);poll();paint();runSearch();return}
   if(a==='addfolder'){try{const f=await fdAdd(false);if(f){await startScan(true);poll()}}catch(er){}paint();return}
+  if(a==='rescan'){await rescan(true);return}
   if(a==='stop'){try{await NATIVE.idxCancel()}catch(er){}return}
   if(a==='clearfilter'){S.type='all';S.size='';S.date='';paint();runSearch();return}
   if(a==='attach'){attach();return}
@@ -3636,7 +3650,8 @@ async function openFind(fromSheet,target,free){
   shell();root.classList.remove('hide');paint();
   const st=await status();
   S.scope=st&&st.allFiles&&D.find.all?'all':'folders';
-  const started=await startScan(false);
+  const st0=S.st||await status();
+  const started=await startScan(!!st0&&!!st0.lastFull&&(Date.now()-st0.lastFull)>2*60*1000);
   renderBanner();paint();runSearch();
   if(started||(S.st&&S.st.scanning))poll();
   setTimeout(()=>{const q=g('v2fq');if(q&&!q.matches(':focus'))q.focus()},150)}
@@ -3644,6 +3659,7 @@ window.openFind=openFind;
 // kembali dari halaman izin Android: periksa ulang lalu pindai
 document.addEventListener('visibilitychange',async()=>{
   if(document.hidden)return;
+  if(!root.classList.contains('hide')&&D.find.on)rescan(false);
   if(!root.classList.contains('hide')||D.find.on){const prev=S.st&&S.st.allFiles;const st=await status();if(st&&st.allFiles&&!prev&&D.find.all){await startScan(true);poll()}
     if(!root.classList.contains('hide')){S.scope=st&&st.allFiles&&D.find.all?'all':'folders';paint();runSearch()}}});
 
