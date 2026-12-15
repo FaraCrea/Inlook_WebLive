@@ -2821,7 +2821,7 @@ function previewImport(bi,list,skipped){
   }
 const upd_=()=>{save();renderData();renderAll()};
 
-const APPV='v2 beta 23';
+const APPV='v2 beta 24';
 $('appV').textContent=APPV;
 $('appUpd').onclick=async()=>{
   if(NATIVE){toast('Memeriksa pembaruan…');await apkCheck(true);return}
@@ -2993,7 +2993,7 @@ $('langSel').value=LANG;
 $('langSel').onchange=e=>{D.lang=e.target.value==='en'?'en':'id';save();location.reload()};
 
 /* ---------- APK self-update (GitHub releases) ---------- */
-const REL_API='https://api.github.com/repos/FaraCrea/Outlook/releases?per_page=15';
+const REL_API='https://api.github.com/repos/FaraCrea/Inlook_Release/releases?per_page=15';
 const vcmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
 async function apkCheck(manual,quiet){
   if(!NATIVE)return 'none';
