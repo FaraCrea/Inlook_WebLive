@@ -778,6 +778,111 @@ label.tg2 input:checked+i::after{left:24px}
 .v2-ctl .v2-cnt{margin-right:8px;white-space:nowrap}
 .v2-ctl .v2-sc2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 
+/* ===== InLook v2.5 "premium": rapi, konsisten, hemat baterai. Dibuat tools/mkbeta.py (dimuat terakhir) ===== */
+:root{--r-lg:18px;--r-md:14px;--sh-1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* hemat GPU/baterai: bilah bawah padat tanpa efek blur */
+.bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--card)!important}
+.card{border-radius:var(--r-lg)}
+
+/* --- Beranda: sapaan + ringkasan --- */
+.v2-hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px 16px;margin:4px 0 16px;color:#fff;background:var(--pri);background:linear-gradient(135deg,var(--pri) 0%,color-mix(in srgb,var(--pri) 68%,#000) 100%);box-shadow:0 10px 26px color-mix(in srgb,var(--pri) 26%,transparent)}
+.v2-hero::before,.v2-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.v2-hero::after{right:-48px;top:-60px;width:180px;height:180px}
+.v2-hero::before{right:56px;bottom:-70px;width:120px;height:120px;background:rgba(255,255,255,.05)}
+.v2-hi{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px}
+.v2-hs{font-size:22px;font-weight:750;letter-spacing:-.01em;line-height:1.2}
+.v2-hd{font-size:14px;opacity:.88}
+.v2-stats{position:relative;z-index:1;display:flex;gap:8px;margin-top:14px}
+.v2-stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+.v2-stat b{font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.v2-hero .v2-stat small{font-size:12px!important;color:inherit;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-color-scheme:dark){
+  .v2-hero{color:var(--tx);background:var(--card);background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 26%,var(--card)) 0%,var(--card) 100%);border:1px solid var(--bd);box-shadow:none}
+  .v2-stat{background:rgba(255,255,255,.05);border-color:var(--bd)}
+  .v2-stat b{color:var(--pri)}
+}
+
+/* --- daftar Beranda --- */
+.v2-list{border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.v2-row{gap:10px;padding:10px 4px 10px 12px}
+.v2-av{flex:none;width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--pri);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.v2-l b,.v2-l small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2-row>.v2-btn{min-height:44px;padding:0 14px;border-radius:12px}
+.v2-mo{flex:none;width:40px;min-width:40px;height:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.v2-mo:active,.v2-lain button:active{background:var(--fill)}
+.v2-hint{margin-top:8px;padding:0 4px}
+@media (max-width:380px){.v2-row>.v2-av{display:none}.v2-row{padding-left:14px}}
+.v2-strip{border-radius:var(--r-md)}
+.v2-strip .v2-x{min-width:44px;width:44px;padding:0;font-size:18px}
+.v2-new button{min-height:116px;gap:4px;padding:12px 6px;border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.v2-new button i{width:46px;height:46px;border-radius:14px;background:var(--chip);color:var(--pri);display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:4px}
+.v2-new button span{font-weight:700}
+.v2-new button small{font-size:12px!important;font-weight:500;color:var(--mut);line-height:1.2}
+.v2-lain button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px 10px 12px;margin:0;border:0;border-radius:0;background:none;color:var(--tx);text-align:left;box-shadow:none}
+.v2-lain button+button{border-top:1px solid var(--bd)}
+.v2-chev{color:var(--mut);font-size:14px}
+
+/* --- pilihan terpilih lebih jelas: garis tebal + tanda centang --- */
+#vOrder .chip.on,#vSph .chip.on,#vSpon .chip.on{border-width:2px;border-color:var(--pri);font-weight:700}
+#vOrder .chip.on::before,#vSph .chip.on::before,#vSpon .chip.on::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;font-size:12px;margin-right:6px}
+
+/* --- tombol (x) hapus isi: tidak lagi menutupi kotak teks --- */
+.fw .xc{width:30px!important;height:30px!important;right:6px}
+.fw>textarea~.xc{top:9px!important;transform:none!important}
+.fw>input,.fw>textarea{padding-right:42px}
+
+/* --- pilih penerima: tombol kembali di atas --- */
+.v2-rctop{position:sticky;top:0;z-index:2;gap:4px;margin:0 -16px;padding:4px 16px;background:var(--bg)}
+.v2-rcback{flex:none;width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:12px;background:none;color:var(--tx);font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+.v2-gt{display:flex;flex-direction:column;gap:2px;line-height:1.2;min-width:0}
+.v2-gt small{font-size:13px!important;font-weight:400;color:var(--mut)}
+.v2-seg button{min-width:52px}
+
+/* --- dialog: menu pilihan + tombol hapus merah --- */
+.v2-menu{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.v2-menu button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:rgba(127,127,127,.13);color:inherit;font-weight:600;text-align:left}
+.v2-menu i{width:20px;text-align:center}
+.v2-menu .v2-mdel{color:var(--err)}
+#dOk.v2-danger{background:var(--err)!important;color:#fff!important;border-color:var(--err)!important}
+@media (prefers-color-scheme:dark){#dOk.v2-danger{color:#2b0a07!important}}
+
+/* v2.5.1: warna aksen rapi 4 per baris (tidak ada 1 bulatan sendirian) */
+.accrow{display:grid!important;grid-template-columns:repeat(4,max-content);gap:12px 14px}
+
+/* v2.5.2 */
+.v2-idh{font-size:12px!important;font-weight:400;color:var(--mut);margin-left:4px}
+.card>h3 .v2-idh{font-size:13px!important}
+#poCsv.dis{opacity:.5}
+/* v2.5.2 audit layar 360/412 px */
+/* teks minimal 14px; label boleh pindah baris, tidak dipotong */
+.v2-hero .v2-stat small{font-size:14px!important;white-space:normal;overflow:visible;line-height:1.2}
+.v2-new{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v2-new button{min-width:0;justify-content:flex-start!important}
+.v2-new button small{font-size:14px!important;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.v2-gt small{font-size:14px!important}
+.v2-idh,.card>h3 .v2-idh{font-size:14px!important}
+.card>h3:has(.v2-idh){flex-wrap:wrap;row-gap:0}
+.card>h3 .v2-idh{flex-basis:100%;margin-left:25px}
+.msg{font-size:14px!important}
+.tile span{font-size:14px!important;text-transform:none;letter-spacing:0;line-height:1.25}
+.warnb,.warnb.sm,.warnbar,.pon,.poc,.poch,.pm span,.pm em,.pod span{font-size:14px!important}
+.tile .warnb.sm{white-space:normal;margin-left:0;line-height:1.2;border-radius:8px}
+/* Order: pilihan Kode / Nama / Kode + nama pindah ke baris sendiri bila tidak muat */
+.row:has(>#itemMode){flex-wrap:wrap;row-gap:8px}
+#itemMode{max-width:100%;flex:1 0 auto}#itemMode button{flex:1 1 auto}
+/* Sponsor: kotak % tidak terjepit */
+.row>input[data-sh]{min-width:0}
+.row>input[data-sh$=".pct"]{flex:0 0 64px!important;min-width:64px}
+@media (max-width:420px){.row:has(>input[data-sh$=".type"]){flex-wrap:wrap}.row>input[data-sh$=".idr"]{flex:1 1 0!important;width:0}.row>input[data-sh$=".type"]{flex:1 1 100%!important}}
+/* Pengaturan > Tema: ikon di atas teks pada layar sempit */
+@media (max-width:400px){.thm button{flex-direction:column;gap:2px;height:auto;min-height:56px;padding:6px 2px}}
+/* Beranda: judul pintasan panjang tampil 2 baris */
+#vHome .v2-row .v2-l b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+/* Pilih penerima: nama panjang tampil 2 baris */
+.v2-rc .v2-l b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
 </style>
 <script>
 (function(){
@@ -826,7 +931,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
   <div class="card"><h3><i class="fa-solid fa-user-group"></i> Penerima</h3><div id="rcpt"></div></div>
   <div class="card"><h3><i class="fa-solid fa-tag"></i> Merk</h3><div class="chips" id="brands"></div></div>
   <div class="card"><h3><i class="fa-solid fa-box-open"></i> Barang &amp; Jumlah</h3>
-    <div class="row" style="margin-bottom:8px"><span class="mut" style="flex:none">Tampil di email</span><div class="seg" id="itemMode" style="margin-left:auto"><button data-im="kode">Kode</button><button data-im="desk">Deskripsi</button><button data-im="semua">Semua</button></div></div>
+    <div class="row" style="margin-bottom:8px"><span class="mut" style="flex:none">Barang di email</span><div class="seg" id="itemMode" style="margin-left:auto"><button data-im="kode">Kode</button><button data-im="desk">Nama</button><button data-im="semua">Kode + nama</button></div></div>
     <div id="items"></div>
     <button class="sec add" id="addItem"><i class="fa-solid fa-plus"></i> Tambah Barang</button></div>
   <div class="card" id="cJenis"><h3><i class="fa-solid fa-list-check"></i> Jenis Order</h3><div class="chips" id="jenis"></div></div>
@@ -890,7 +995,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
   <div class="card"><h3><i class="fa-solid fa-paper-plane"></i> Cara Kirim</h3>
     <div class="chips" id="trials"></div><div class="mut" id="trialTx" style="margin-top:8px"></div>
     </div>
-  <div class="row" style="margin-top:4px"><button class="sec" id="resetSph" style="flex:1"><i class="fa-solid fa-rotate-left"></i> Reset Semua Kolom</button><button id="btnSave" data-sact="sSave" style="flex:1"></button></div>
+  <div class="row" style="margin-top:4px"><button class="sec" id="resetSph" style="flex:1"><i class="fa-solid fa-rotate-left"></i> Kosongkan Semua Kolom</button><button id="btnSave" data-sact="sSave" style="flex:1"></button></div>
 </main>
 
 <!-- ================= SPONSORSHIP ================= -->
@@ -946,7 +1051,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
     <div class="mut" style="margin-top:6px">Tanda tangan ikut dari template.</div></div>
 
   <div class="card"><h3><i class="fa-solid fa-at"></i> Email</h3>
-    <label class="f" style="margin-top:0">Subjek <span class="mut">({event} {manufacturer} {tanggal})</span><input data-sm="subj" autocomplete="off"></label>
+    <label class="f" style="margin-top:0">Subjek <span class="mut">(kata dalam {kurung} diisi otomatis dari form)</span><input data-sm="subj" autocomplete="off"></label>
     <label class="f">Salam<textarea data-sm="greet" rows="1"></textarea></label>
     <label class="f">Isi<textarea data-sm="intro" rows="2"></textarea></label>
     <label class="f">Penutup<textarea data-sm="closing" rows="1"></textarea></label></div>
@@ -955,7 +1060,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
     <label class="sec add" style="display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--pri);color:var(--pri);border-radius:8px;min-height:38px;cursor:pointer;font-size:14px"><i class="fa-solid fa-paperclip"></i> Tambah Gambar / PDF / File<input type="file" id="fileInP" multiple hidden></label></div>
 
   <div class="card"><h3><i class="fa-solid fa-paper-plane"></i> Cara Kirim</h3><div class="chips" id="sponTrials"></div><div class="mut" id="sponTrialTx" style="margin-top:8px"></div></div>
-  <button class="sec reset" id="resetSpon"><i class="fa-solid fa-rotate-left"></i> Reset Semua Kolom</button>
+  <button class="sec reset" id="resetSpon"><i class="fa-solid fa-rotate-left"></i> Kosongkan Semua Kolom</button>
 </main>
 
 <!-- ================= DATA PO ================= -->
@@ -1001,7 +1106,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
     <div class="mut" style="margin-top:16px">Latar</div>
     <div class="thm" id="bgSeg"><button data-bgv="soft"><span>Abu lembut</span></button><button data-bgv="white"><span>Putih tenang</span></button></div>
     <label class="tg" style="margin-top:18px"><span>Geser layar untuk pindah menu</span><span class="sw"><input type="checkbox" id="swipeOn" role="switch" aria-label="Geser layar untuk pindah menu"><i></i></span></label>
-    <div class="mut" style="margin-top:8px">Aktif: geser layar ke kiri atau kanan untuk pindah menu, atau ketuk tombol menu di atas. Nonaktif: hanya lewat tombol menu, berguna kalau sering tergeser tanpa sengaja.</div></div></details>
+    <div class="mut" style="margin-top:8px">Aktif: geser layar ke kiri atau kanan untuk pindah halaman. Nonaktif: pindah lewat tombol kembali dan Beranda, berguna kalau sering tergeser tanpa sengaja.</div></div></details>
 
   <details class="card dsec"><summary><i class="fa-solid fa-language"></i> Bahasa <i class="fa-solid fa-chevron-down c"></i></summary><div class="in">
     <select id="langSel" aria-label="Language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></div></details>
@@ -1039,8 +1144,8 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
     <button class="sec add" data-act="rAdd"><i class="fa-solid fa-plus"></i> Tambah RS</button></div></details>
 
   <details class="card dsec"><summary><i class="fa-solid fa-clipboard-list"></i> Data PO <i class="fa-solid fa-chevron-down c"></i></summary><div class="in">
-    <label class="tg"><span>Aktifkan integrasi Data PO</span><span class="sw"><input type="checkbox" id="poOn" role="switch" aria-label="Aktifkan integrasi Data PO"><i></i></span></label>
-    <div class="mut" style="margin-top:8px"><b>ON:</b> halaman PO muncul dan setiap order yang dibuat (tombol OK di tab Order) otomatis tercatat.<br><b>OFF:</b> halaman PO disembunyikan dan order tidak dicatat. Riwayat lama tidak dihapus.</div>
+    <label class="tg"><span>Catat setiap order ke Data PO</span><span class="sw"><input type="checkbox" id="poOn" role="switch" aria-label="Catat setiap order ke Data PO"><i></i></span></label>
+    <div class="mut" style="margin-top:8px"><b>ON:</b> halaman Data PO muncul dan setiap order yang dikirim ke Outlook otomatis tercatat.<br><b>OFF:</b> halaman PO disembunyikan dan order tidak dicatat. Riwayat lama tidak dihapus.</div>
     <div class="mut" id="poCount" style="margin-top:8px"></div>
     <button class="sec add" id="poClear" style="color:var(--err);border-color:var(--err)"><i class="fa-solid fa-trash"></i> Hapus Semua Riwayat PO</button></div></details>
 
@@ -1067,7 +1172,7 @@ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function
     <button class="add" id="wipeAll" style="background:var(--err);margin-top:10px"><i class="fa-solid fa-trash"></i> Hapus Semua Data</button></div></details>
 </main>
 
-<div class="bar"><div class="in"><div class="msg warn" id="msg"></div><button id="go"><i class="fa-regular fa-paper-plane"></i> <span id="goTx">OK → Buka Outlook</span></button></div></div>
+<div class="bar"><div class="in"><div class="msg warn" id="msg"></div><button id="go"><i class="fa-regular fa-paper-plane"></i> <span id="goTx">Kirim ke Outlook</span></button></div></div>
 
 <div id="pvw" class="hide" role="dialog" aria-modal="true" aria-label="Pratinjau">
   <div class="pvt"><button class="pvx" id="pvwX" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><div class="pvn"><b id="pvwN"></b><small id="pvwM"></small></div><button class="pvx" id="pvwMore" aria-label="Opsi"><i class="fa-solid fa-ellipsis-vertical"></i></button></div>
@@ -1137,7 +1242,7 @@ function norm(x){const s=seed();x.po=x.po||{};if(x.po.on===undefined)x.po.on=tru
   x.mail=x.mail||s.mail;if(x.mail.closing===undefined)x.mail.closing='';if(!x.mail.itemMode)x.mail.itemMode='kode';return x}
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 D=norm(D&&D.brands?D:seed());
-const save=()=>{if(window.__wipe)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const save=()=>{if(window.__wipe)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!save.w){save.w=1;setTimeout(()=>{save.w=0},15000);try{toast('Penyimpanan HP penuh: perubahan terakhir belum tersimpan. Hapus lampiran atau SPH lama, lalu coba lagi.')}catch(_){}}}(window.__saveHooks||[]).forEach(f=>{try{f()}catch(_){}})};
 const F={brand:null,jenis:null,rs:'',items:[{item:'',qty:'',unit:'ea'}]};
 let FILES=[];
 const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
@@ -1192,14 +1297,14 @@ function problems(){const p=[];
 
 /* ---------- render order ---------- */
 function noMailWarn(key){const l=D.contacts.filter(c=>shown(c)&&['to','cc'].includes(c[key]||'off')&&!/@/.test(c.email||'')).map(c=>c.name);
-  return l.length?`<div class="nm" role="alert"><i class="fa-solid fa-triangle-exclamation"></i> Belum ada email: ${esc(l.join(', '))}. To/CC tidak akan terisi di Outlook. Isi di Setting → Kontak Penerima.</div>`:''}
+  return l.length?`<div class="nm" role="alert"><i class="fa-solid fa-triangle-exclamation"></i> Belum ada email: ${esc(l.join(', '))}. To/CC tidak akan terisi di Outlook. Isi di Pengaturan → Data kerja → Kontak Penerima.</div>`:''}
 function rcptGrid(key){
   const items=D.contacts.map((c,i)=>{if(!shown(c))return'';const st=c[key]||'off';
     return `<button class="rt s-${st}" data-i="${i}" aria-pressed="${st!=='off'}" aria-label="${esc(c.name)}: ${st==='off'?'tidak dipilih':st.toUpperCase()}"><span class="b">${st==='off'?'–':st.toUpperCase()}</span><span class="n">${esc(c.name)}</span></button>`}).join('');
-  return (items?`<div class="mut" style="margin-bottom:6px">Ketuk nama: <b>TO</b> → <b>CC</b> → kosong</div><div class="rg">${items}</div>`:'<span class="mut">Belum ada kontak yang ditampilkan. Atur di tab Setting.</span>')+noMailWarn(key)}
+  return (items?`<div class="mut" style="margin-bottom:6px">Ketuk nama untuk memilih. Ketuk 1× = To, 2× = CC, 3× = batal.</div><div class="rg">${items}</div>`:'<span class="mut">Belum ada kontak yang ditampilkan. Atur di Pengaturan.</span>')+noMailWarn(key)}
 function renderRcpt(){$('rcpt').innerHTML=rcptGrid('role')}
-const renderBrands=()=>$('brands').innerHTML=D.brands.map(b=>`<button class="chip ${F.brand===b.name?'on':''}" data-b="${esc(b.name)}">${esc(b.name)}</button>`).join('')||'<span class="mut">Belum ada merk. Tambah di tab Setting.</span>';
-const renderJenis=()=>$('jenis').innerHTML=D.jenis.map(j=>`<button class="chip ${F.jenis===j?'on':''}" data-j="${esc(j)}">${esc(j)}</button>`).join('')||'<span class="mut">Belum ada jenis order. Tambah di tab Setting.</span>';
+const renderBrands=()=>$('brands').innerHTML=D.brands.map(b=>`<button class="chip ${F.brand===b.name?'on':''}" data-b="${esc(b.name)}">${esc(b.name)}</button>`).join('')||'<span class="mut">Belum ada merk. Tambah di Pengaturan.</span>';
+const renderJenis=()=>$('jenis').innerHTML=D.jenis.map(j=>`<button class="chip ${F.jenis===j?'on':''}" data-j="${esc(j)}">${esc(j)}</button>`).join('')||'<span class="mut">Belum ada jenis order. Tambah di Pengaturan.</span>';
 const renderRs=()=>$('rs').innerHTML='<option value="">— pilih —</option>'+D.rs.map(r=>`<option ${F.rs===r?'selected':''}>${esc(r)}</option>`).join('');
 function renderItems(){
   const its=brandObj()?brandObj().items:[];
@@ -1215,7 +1320,7 @@ function renderFiles(){
   $('files').innerHTML=FILES.map((f,i)=>`<div class="fl"><i class="fa-solid ${f.type.startsWith('image/')?'fa-image':f.type==='application/pdf'?'fa-file-pdf':'fa-file'}" style="color:var(--mut)"></i><span>${esc(f.name)}</span><small class="mut">${f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB'}</small>
     <button class="ib del" data-fd="${i}" title="Hapus lampiran" aria-label="Hapus lampiran"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
   $('fileNote').textContent=FILES.length?(NATIVE?'Dengan lampiran, email dibuka lewat menu Bagikan HP. To dan CC terisi otomatis bila kontak punya email.':'Dengan lampiran, email dibuka lewat menu Bagikan HP. Penerima tidak otomatis terisi: To disalin ke clipboard, tempel di kolom To.'):'';
-  $('goTx').textContent=FILES.length?'OK → Bagikan ke Outlook (+ lampiran)':'OK → Buka Outlook'}
+  $('goTx').textContent=FILES.length?'Kirim ke Outlook + lampiran':'Kirim ke Outlook'}
 function renderPrev(){
   saveDraft();
   if(MODE==='s')return renderPrevS();
@@ -1296,7 +1401,7 @@ function renderData(){
   $('dCt').innerHTML=D.contacts.map((c,i)=>`<div class="ct"><span class="grip" title="Tahan lalu geser untuk mengurutkan" aria-label="Geser untuk mengurutkan"><i class="fa-solid fa-grip-vertical"></i></span>${ib('cTog',shown(c)?'eye':'eye-slash',shown(c)?'Tampil di halaman Order (ketuk untuk sembunyikan)':'Disembunyikan (ketuk untuk tampilkan)',`data-i="${i}"`,shown(c)?'pri':'')}<div class="nm" ${shown(c)?'':'style="opacity:.5"'}>${esc(c.name)}<small>${c.email?esc(c.email):'tanpa email (ditulis nama)'}</small></div>
     ${ib('cEd','pen','Ubah',`data-i="${i}"`,'pri')}${ib('cDel','trash','Hapus',`data-i="${i}"`,'del')}</div>`).join('');
 
-  $('dBrands').innerHTML=D.brands.map((b,i)=>`<details class="sub" ${openB===i?'open':''}><summary><span class="bn">${esc(b.name)} <span class="mut">(${b.items.length})</span></span>${ib('bEd','pen-to-square','Ubah nama MERK',`data-i="${i}"`,'bx pri')}${ib('bDel','trash-can','Hapus MERK beserta semua barangnya',`data-i="${i}"`,'bx del')}</summary>
+  $('dBrands').innerHTML=D.brands.map((b,i)=>`<details class="sub" ${openB===i?'open':''}><summary><span class="bn">${esc(b.name)} <span class="mut">(${b.items.length})</span></span>${ib('bEd','pen-to-square','Ubah nama merk',`data-i="${i}"`,'bx pri')}${ib('bDel','trash-can','Hapus merk beserta semua barangnya',`data-i="${i}"`,'bx del')}</summary>
     <div class="its">${b.items.map((x,j)=>`<div class="ct"><div class="nm">${esc(x.code)}${x.name?`<small>${esc(x.name)}</small>`:''}</div>${ib('iEd','pen','Ubah Barang',`data-i="${i}" data-j="${j}"`,'sm pri')}${ib('iDel','xmark','Hapus barang',`data-i="${i}" data-j="${j}"`,'sm del')}</div>`).join('')}
     <button class="sec add" data-act="iAdd" data-i="${i}"><i class="fa-solid fa-plus"></i> Tambah Barang</button><button class="sec add" data-act="iPaste" data-i="${i}"><i class="fa-solid fa-paste"></i> Tempel Daftar Barang</button></div></details>`).join('');
 
@@ -1332,25 +1437,25 @@ $('vData').addEventListener('click',e=>{
     case 'sDel':P.splice(i,1);return upd();
     case 'sAddText':return ask('Teks Tetap Baru',[{label:'Teks'}],v=>{if(!v[0])return'Isi teksnya';P.push({k:'text',t:v[0],pre:'_',on:true});upd()});
     case 'cTog':D.contacts[i].show=!shown(D.contacts[i]);return upd();
-    case 'cDel':if(!confirm('Hapus '+D.contacts[i].name+'?'))return;D.contacts.splice(i,1);return upd();
-    case 'cAdd':return ask('Kontak Baru',[{label:'Nama'},{label:'Email',type:'email'}],v=>{if(!v[0])return'Isi nama';if(!mailOk(v[1]))return'Format email salah';D.contacts.push({name:v[0],email:v[1],role:'off'});upd()});
-    case 'cEd':{const c=D.contacts[i];return ask('Ubah Kontak',[{label:'Nama',val:c.name},{label:'Email',type:'email',val:c.email}],v=>{if(!v[0])return'Isi nama';if(!mailOk(v[1]))return'Format email salah';c.name=v[0];c.email=v[1];upd()})}
-    case 'jDel':{if(!confirm('Hapus jenis '+D.jenis[i]+'?'))return;const x=D.jenis.splice(i,1)[0];if(F.jenis===x)F.jenis=null;return upd()}
+    case 'cDel':return confirmBox('Hapus kontak '+D.contacts[i].name+'?','Kontak dihapus dari daftar penerima. Pintasan dan grup yang memakai nama ini tidak akan mengirim ke kontak ini lagi.','Hapus',()=>{D.contacts.splice(i,1);upd()});
+    case 'cAdd':return ask('Kontak Baru',[{label:'Nama'},{label:'Email',type:'email'}],v=>{if(!v[0])return'Isi nama';if(!mailOk(v[1]))return'Format email salah';if(D.contacts.some(x=>x.name===v[0]))return'Nama sudah ada';D.contacts.push({name:v[0],email:v[1],role:'off'});upd()});
+    case 'cEd':{const c=D.contacts[i];return ask('Ubah Kontak',[{label:'Nama',val:c.name},{label:'Email',type:'email',val:c.email}],v=>{if(!v[0])return'Isi nama';if(!mailOk(v[1]))return'Format email salah';if(v[0]!==c.name&&D.contacts.some(x=>x!==c&&x.name===v[0]))return'Nama sudah dipakai kontak lain';if(v[0]!==c.name&&window.v2Rename)v2Rename('c',c.name,v[0]);c.name=v[0];c.email=v[1];upd()})}
+    case 'jDel':return confirmBox('Hapus jenis '+D.jenis[i]+'?','Jenis order ini dihapus dari pilihan. Riwayat PO tidak berubah.','Hapus',()=>{const x=D.jenis.splice(i,1)[0];if(F.jenis===x)F.jenis=null;upd()});
     case 'jAdd':return ask('Jenis Baru',[{label:'Nama Jenis',up:true}],v=>{if(!v[0])return'Isi nama';if(D.jenis.includes(v[0]))return'Sudah ada';D.jenis.push(v[0]);upd()});
-    case 'jEd':{const o=D.jenis[i];return ask('Ubah Jenis',[{label:'Nama Jenis',val:o,up:true}],v=>{if(!v[0])return'Isi nama';D.jenis[i]=v[0];if(F.jenis===o)F.jenis=v[0];upd()})}
-    case 'tDel':{if(!confirm('Hapus kategori '+D.kats[i]+'?'))return;D.kats.splice(i,1);return upd()}
+    case 'jEd':{const o=D.jenis[i];return ask('Ubah Jenis',[{label:'Nama Jenis',val:o,up:true}],v=>{if(!v[0])return'Isi nama';if(v[0]!==o&&D.jenis.includes(v[0]))return'Sudah ada';if(v[0]!==o&&window.v2Rename)v2Rename('j',o,v[0]);D.jenis[i]=v[0];if(F.jenis===o)F.jenis=v[0];upd()})}
+    case 'tDel':return confirmBox('Hapus kategori '+D.kats[i]+'?','Kategori ini dihapus dari pilihan SPH.','Hapus',()=>{D.kats.splice(i,1);upd()});
     case 'tAdd':return ask('Kategori Baru',[{label:'Nama Kategori',up:true}],v=>{if(!v[0])return'Isi nama';if(D.kats.includes(v[0]))return'Sudah ada';D.kats.push(v[0]);upd()});
-    case 'tEd':{const o=D.kats[i];return ask('Ubah Kategori',[{label:'Nama Kategori',val:o,up:true}],v=>{if(!v[0])return'Isi nama';D.kats[i]=v[0];if(D.sph.form.kategori===o)D.sph.form.kategori=v[0];upd()})}
+    case 'tEd':{const o=D.kats[i];return ask('Ubah Kategori',[{label:'Nama Kategori',val:o,up:true}],v=>{if(!v[0])return'Isi nama';if(v[0]!==o&&D.kats.includes(v[0]))return'Sudah ada';D.kats[i]=v[0];if(D.sph.form.kategori===o)D.sph.form.kategori=v[0];upd()})}
     case 'bAdd':return ask('Merk Baru',[{label:'Nama Merk',up:true}],v=>{if(!v[0])return'Isi nama';if(D.brands.some(b=>b.name===v[0]))return'Sudah ada';D.brands.push({name:v[0],items:[]});openB=D.brands.length-1;upd()});
-    case 'bEd':{openB=i;const b=D.brands[i],o=b.name;return ask('Ubah Nama Merk',[{label:'Nama Merk',val:o,up:true}],v=>{if(!v[0])return'Isi nama';b.name=v[0];if(F.brand===o)F.brand=v[0];upd()})}
-    case 'bDel':{if(!confirm('Hapus merk '+D.brands[i].name+' beserta barangnya?'))return;const b=D.brands.splice(i,1)[0];if(F.brand===b.name){F.brand=null;F.items=[{item:'',qty:'',unit:'ea'}]}openB=-1;return upd()}
+    case 'bEd':{openB=i;const b=D.brands[i],o=b.name;return ask('Ubah Nama Merk',[{label:'Nama Merk',val:o,up:true}],v=>{if(!v[0])return'Isi nama';if(v[0]!==o&&D.brands.some(x=>x!==b&&x.name===v[0]))return'Sudah ada';if(v[0]!==o&&window.v2Rename)v2Rename('b',o,v[0]);b.name=v[0];if(F.brand===o)F.brand=v[0];upd()})}
+    case 'bDel':return confirmBox('Hapus merk '+D.brands[i].name+'?','Merk ini dihapus beserta semua barangnya. Riwayat PO tidak berubah.','Hapus',()=>{const b=D.brands.splice(i,1)[0];if(F.brand===b.name){F.brand=null;F.items=[{item:'',qty:'',unit:'ea'}]}openB=-1;upd()});
     case 'iPaste':return importItems(i);
     case 'iAdd':{openB=i;return ask('Item Baru ('+D.brands[i].name+')',[{label:'Item Code',up:true},{label:'Nama Item'}],v=>{if(!v[0])return'Isi item code';const b=D.brands[i];if(b.items.some(x=>x.code===v[0]))return'Item code sudah ada';b.items.push({code:v[0],name:v[1]});upd()})}
-    case 'iEd':{openB=i;const b=D.brands[i],o=b.items[j];return ask('Ubah Item',[{label:'Item Code',val:o.code,up:true},{label:'Nama Item',val:o.name}],v=>{if(!v[0])return'Isi item code';const old=o.code;o.code=v[0];o.name=v[1];F.items.forEach(r=>{if(r.item===old&&F.brand===b.name)r.item=v[0]});upd()})}
-    case 'iDel':{openB=i;const b=D.brands[i],o=b.items[j];if(!confirm('Hapus item '+o.code+'?'))return;b.items.splice(j,1);F.items.forEach(r=>{if(r.item===o.code&&F.brand===b.name)r.item=''});return upd()}
+    case 'iEd':{openB=i;const b=D.brands[i],o=b.items[j];return ask('Ubah Item',[{label:'Item Code',val:o.code,up:true},{label:'Nama Item',val:o.name}],v=>{if(!v[0])return'Isi item code';if(v[0]!==o.code&&b.items.some(x=>x!==o&&x.code===v[0]))return'Item code sudah ada';const old=o.code;if(v[0]!==old&&window.v2Rename)v2Rename('i',old,v[0],b.name);o.code=v[0];o.name=v[1];F.items.forEach(r=>{if(r.item===old&&F.brand===b.name)r.item=v[0]});upd()})}
+    case 'iDel':{openB=i;const b=D.brands[i],o=b.items[j];return confirmBox('Hapus item '+o.code+'?','Item ini dihapus dari daftar barang merk ini. Riwayat PO tidak berubah.','Hapus',()=>{b.items.splice(b.items.indexOf(o),1);F.items.forEach(r=>{if(r.item===o.code&&F.brand===b.name)r.item=''});upd()})}
     case 'rAdd':return ask('RS / Instansi Baru',[{label:'Nama',up:true}],v=>{if(!v[0])return'Isi nama';if(D.rs.includes(v[0]))return'Sudah ada';D.rs.push(v[0]);D.rs.sort();upd()});
-    case 'rEd':{const o=D.rs[i];return ask('Ubah RS / Instansi',[{label:'Nama',val:o,up:true}],v=>{if(!v[0])return'Isi nama';D.rs[i]=v[0];D.rs.sort();if(F.rs===o)F.rs=v[0];upd()})}
-    case 'rDel':{if(!confirm('Hapus '+D.rs[i]+'?'))return;const x=D.rs.splice(i,1)[0];if(F.rs===x)F.rs='';return upd()}
+    case 'rEd':{const o=D.rs[i];return ask('Ubah RS / Instansi',[{label:'Nama',val:o,up:true}],v=>{if(!v[0])return'Isi nama';if(v[0]!==o&&D.rs.includes(v[0]))return'Sudah ada';if(v[0]!==o&&window.v2Rename)v2Rename('r',o,v[0]);D.rs[i]=v[0];D.rs.sort();if(F.rs===o)F.rs=v[0];upd()})}
+    case 'rDel':return confirmBox('Hapus RS '+D.rs[i]+'?','Rumah sakit atau instansi ini dihapus dari pilihan. Riwayat PO tidak berubah.','Hapus',()=>{const x=D.rs.splice(i,1)[0];if(F.rs===x)F.rs='';upd()});
   }});
 $('vData').addEventListener('change',e=>{if(e.target.dataset.dfmt===undefined)return;D.subj.dfmt=e.target.value;save();$('sEx').textContent=subject(true);renderPrev()});
 $('vData').addEventListener('input',e=>{const t=e.target;
@@ -1552,7 +1657,7 @@ function fbRename(it){
         $('rnNote').textContent='InLook perlu izin mengubah isi folder ini. Ketuk Beri izin, pilih folder yang sama, lalu ketuk Gunakan folder ini.';
         $('dOk').textContent='Beri izin';
         $('dOk').onclick=async()=>{const st=FB.stack.slice(),fi=FB.fi;const f=await fdAdd(false);FB.fi=fi;FB.stack=st;if(f){$('dOk').textContent='Simpan';$('dOk').onclick=save;save()}}}
-      else if(/not implemented|unimplemented|undefined/i.test(m))$('dErr').textContent='Perbarui APK ke versi terbaru dulu (Setting → Tentang → Cek Pembaruan).';
+      else if(/not implemented|unimplemented|undefined/i.test(m))$('dErr').textContent='Perbarui APK ke versi terbaru dulu (Pengaturan → Tentang → Cek Pembaruan).';
       else $('dErr').textContent=m}};
   $('dOk').onclick=save;
   setTimeout(()=>{const i=$('rnIn');i.focus();const d=it.name.lastIndexOf('.');i.setSelectionRange(0,d>0?d:it.name.length)},80)}
@@ -1754,7 +1859,7 @@ function renderPrevS(){
   const R=(k,v,c='')=>`<div class="pr ${c}"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`;
   $('prev').innerHTML=R('To',rcpt('to').join('; ')||'—')+(rcpt('cc').length?R('CC',rcpt('cc').join('; ')):'')+R('Subjek',sphSubject(),'sj')
     +`<div class="pr"><div class="k">Isi</div><div class="v"><div class="hv">${sphHtml()}</div></div></div>`+(FILES2.length?R('Lampiran',FILES2.map(f=>f.name).join(', ')):'');
-  setMissing(sphProblems());$('goTx').textContent='OK → Buat email SPH';renderCurBar()}
+  setMissing(sphProblems());$('goTx').textContent='Buat email SPH';renderCurBar()}
 
 /* ---------- SPH render ---------- */
 const TRIALS=[[1,'Salin otomatis + tempel','Tabel tersalin otomatis, lalu email baru terbuka. Tekan lama di badan email, pilih Tempel.'],
@@ -1901,12 +2006,12 @@ document.addEventListener('keydown',e=>{
 function confirmBox(title,msg,okLabel,cb){
   $('dTitle').textContent=title;$('dErr').textContent='';$('dBody').onclick=null;
   $('dBody').innerHTML='<div style="margin-top:8px;font-size:14px;line-height:1.45">'+esc(msg)+'</div>';
-  $('dOk').style.display='';$('dOk').textContent=okLabel;$('dNo').textContent='Batal';
+  $('dOk').style.display='';$('dOk').textContent=okLabel;$('dOk').classList.toggle('v2-danger',/^(Hapus|Kosongkan|Ganti|Reset)/.test(okLabel));$('dNo').textContent='Batal';
   $('dOk').onclick=()=>{$('dlg').close();cb()};$('dNo').onclick=()=>$('dlg').close();
   $('dlg').showModal()}
 $('resetOrder').onclick=()=>confirmBox('Reset Form Order','Semua kolom order dikosongkan. Penerima tetap tersimpan.','Reset',()=>{
   F.brand=null;F.jenis=null;F.rs='';F.items=[{item:'',qty:'',unit:'ea'}];FILES=[];$('note').value='';$('date').value=todayISO();renderAll();scrollTo(0,0);toast('Form order direset')});
-$('resetSph').onclick=()=>confirmBox('Reset Semua Kolom SPH','Semua kolom SPH dikosongkan, termasuk surat dan pilihan penerima. SPH yang sudah tersimpan tidak terhapus.','Reset',()=>{
+$('resetSph').onclick=()=>confirmBox('Kosongkan Semua Kolom SPH','Semua kolom SPH dikosongkan, termasuk surat dan pilihan penerima. SPH yang sudah tersimpan tidak terhapus.','Reset',()=>{
   const z=sphSeed(),S=D.sph;S.form=z.form;S.groups=z.groups;manualOpen={};FILES2=[];renderFilesS();['greet','intro','closing','subj'].forEach(k=>{S[k]=z[k]});S.cur=null;
   D.contacts.forEach(c=>{c.rs='off'});$('sdate').value=todayISO();save();renderSph();renderPrev();scrollTo(0,0);toast('Semua kolom SPH direset')});
 /* ---------- SPH tersimpan ---------- */
@@ -2013,7 +2118,7 @@ $('msg').onclick=jumpMissing;
 /* ---------- tombol hapus isi (x) ---------- */
 function addClear(){
   document.querySelectorAll('input:not([type]),input[type=text],input[type=email],textarea').forEach(el=>{
-    if(el.dataset.xc||el.closest('.irow')||el.closest('.fw')||el.classList.contains('sepi')||el.classList.contains('pin')||el.style.width)return;
+    if(el.dataset.xc||el.closest('.irow')||el.closest('.fw')||el.classList.contains('sepi')||el.classList.contains('pin')||el.style.width||el.closest('.v2-q,.v2-noclr')||/^(trans|manu)\./.test(el.dataset.sh||''))return;
     const w=document.createElement('span');w.className='fw';
     el.parentNode.insertBefore(w,el);w.appendChild(el);
     const b=document.createElement('button');b.type='button';b.className='xc';b.setAttribute('aria-label','Hapus isi kolom');b.setAttribute('tabindex','-1');
@@ -2072,7 +2177,7 @@ function pickItem(cb,list0){
   $('dBody').innerHTML='<div class="row" style="margin-top:8px"><input id="pkq" placeholder="Cari kode atau nama" autocomplete="off"></div><div id="pkl"></div>';
   const draw=q=>{q=q.trim().toLowerCase();
     const f=list.filter(c=>!q||c.code.toLowerCase().includes(q)||String(c.name||'').toLowerCase().includes(q));
-    $('pkl').innerHTML=f.length?f.map(c=>`<button class="sec pkrow" data-ci="${list.indexOf(c)}"><b>${esc(c.code)}</b>${c.name?`<span>${esc(c.name)}</span>`:''}</button>`).join(''):'<div class="mut" style="margin-top:10px">Tidak ada item. Tambah di tab Setting, bagian Merk dan Barang.</div>'};
+    $('pkl').innerHTML=f.length?f.map(c=>`<button class="sec pkrow" data-ci="${list.indexOf(c)}"><b>${esc(c.code)}</b>${c.name?`<span>${esc(c.name)}</span>`:''}</button>`).join(''):'<div class="mut" style="margin-top:10px">Tidak ada item. Tambah di Pengaturan, bagian Merk dan Barang.</div>'};
   draw('');$('pkq').oninput=e=>draw(e.target.value);
   $('dBody').onclick=e=>{const b=e.target.closest('[data-ci]');if(!b)return;cb(list[+b.dataset.ci]);$('dlg').close()};
   $('dlg').showModal()}
@@ -2396,7 +2501,7 @@ function renderPrevP(){
   const R=(k,v,c='')=>`<div class="pr ${c}"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`;
   $('prev').innerHTML=R('To',rcpt('to').join('; ')||'—')+(rcpt('cc').length?R('CC',rcpt('cc').join('; ')):'')+R('Subjek',sponSubject(),'sj')+R('Isi',sponText().replace(/\r\n/g,'\n'))
     +R('Lampiran',[sponFileName()].concat(FILES3.map(f=>f.name)).join(', '));
-  setMissing(sponProblems());$('goTx').textContent='OK → Buat Email Sponsorship'}
+  setMissing(sponProblems());$('goTx').textContent='Buat email Sponsor'}
 
 function renderSpon(){
   const S=D.spon,f=S.form;
@@ -2509,7 +2614,7 @@ async function sponSend(){
   const fn=sub.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,110)+'.eml';
   dl(new File([eml],fn,{type:'message/rfc822'}));toast('Tersimpan di folder Download: '+fn);window.v2Sent&&v2Sent('p')}
 
-$('resetSpon').onclick=()=>confirmBox('Reset Semua Kolom Sponsorship','Semua kolom sponsorship dikosongkan, termasuk pilihan penerima. File template tetap tersimpan.','Reset',()=>{
+$('resetSpon').onclick=()=>confirmBox('Kosongkan Semua Kolom Sponsorship','Semua kolom sponsorship dikosongkan, termasuk pilihan penerima. File template tetap tersimpan.','Reset',()=>{
   const z=sponSeed(),S=D.spon;S.form=z.form;['subj','greet','intro','closing'].forEach(k=>{S[k]=z[k]});sponManual=false;FILES3=[];
   D.contacts.forEach(c=>{c.sp='off'});save();renderSpon();renderPrev();scrollTo(0,0);toast('Semua kolom sponsorship direset')});
 function shareDialog(data,note){
@@ -2668,12 +2773,12 @@ function renderPO(){
   window.v2Head&&v2Head();
   $('poPer').innerHTML=[['all','Semua'],['30','30 hr'],['month','Bulan'],['year','Tahun']].map(x=>`<button class="chip ${PQ.per===x[0]?'on':''}" data-pper="${x[0]}">${x[1]}</button>`).join('');
   if(PQ.screen==='new'){$('poHome').classList.add('hide');$('poDetail').classList.remove('hide');renderNewPO();return}
-  const home=PQ.screen==='home';
+  const home=PQ.screen==='home';try{$('poCsv').classList.toggle('dis',!poFiltered().length)}catch(e){}
   $('poHome').classList.toggle('hide',!home);$('poDetail').classList.toggle('hide',home);
   const rows=poFiltered(),A=poAnalyze(rows);
   if(!D.po.rows.length){$('poHome').classList.remove('hide');$('poDetail').classList.add('hide');
     $('poSum').innerHTML='';$('poWarn').innerHTML='';
-    $('poList').innerHTML='<div class="card" style="text-align:center;padding:24px 16px"><i class="fa-solid fa-clipboard-list" style="font-size:28px;color:var(--mut)"></i><div style="font-weight:600;margin-top:10px">Belum ada PO tercatat</div><div class="mut" style="margin-top:6px">Setiap kali Anda menekan OK di tab Order, order itu otomatis tercatat di sini.</div></div>';return}
+    $('poList').innerHTML='<div class="card" style="text-align:center;padding:24px 16px"><i class="fa-solid fa-clipboard-list" style="font-size:28px;color:var(--mut)"></i><div style="font-weight:600;margin-top:10px">Belum ada PO tercatat</div><div class="mut" style="margin-top:6px">Setiap kali Anda mengirim order ke Outlook, order itu otomatis tercatat di sini.</div></div>';return}
   if(home){
     if(!rows.length){$('poSum').innerHTML='';$('poWarn').innerHTML='';$('poList').innerHTML='<div class="card mut" style="text-align:center;padding:18px">Tidak ada PO yang cocok dengan pencarian atau periode ini.</div>';return}
     renderHome(rows,A)}
@@ -2720,6 +2825,7 @@ function poReuse(r){
   $('date').value=todayISO();$('note').value='';
   tab('o');renderAll();toast('Order dimuat dari Data PO. Periksa lalu tekan OK.')}
 $('poCsv').onclick=()=>{
+  if(!poFiltered().length){toast('Belum ada PO untuk diunduh pada periode ini');return}
   const rows=poFiltered(),NL=String.fromCharCode(13,10),q=v=>'"'+String(v==null?'':v).split('"').join('""')+'"';
   const out=[['Tanggal','RS','Kode','Nama Item','Qty','Unit','Harga Satuan','Total'].map(q).join(',')];
   rows.forEach(r=>r.items.forEach(i=>{const p=poPrice(poKey(r),i.code),n=Number(i.qty)||0;out.push([r.date,poKey(r),i.code,i.name,n,i.unit,p||'',p?p*n:''].map(q).join(','))}));
@@ -2732,7 +2838,7 @@ const allCatalog=()=>{const out=[];D.brands.forEach(b=>b.items.forEach(i=>out.pu
 function renderNewPO(){
   if(!PQ.draft)PQ.draft=poNewDraft();
   const d=PQ.draft,cat=allCatalog(),manual=d.man||(d.rs&&!D.rs.includes(d.rs));
-  let h=`<button class="sec backb" data-back><i class="fa-solid fa-arrow-left"></i> Batal, kembali ke Beranda</button>
+  let h=`<button class="sec backb" data-back><i class="fa-solid fa-arrow-left"></i> Batal, kembali ke Data PO</button>
     <div class="card"><h3><i class="fa-solid fa-pen-to-square"></i> PO Manual</h3>
     <div class="mut">Catat PO di luar aplikasi atau PO lama.</div>
     <div class="fr"><label for="nd_date">Tanggal PO</label><input id="nd_date" type="date" data-nd="date" value="${esc(d.date)}"></div>
@@ -2766,7 +2872,7 @@ $('vPO').addEventListener('change',e=>{
 $('vPO').addEventListener('click',e=>{
   const d=PQ.draft;
   const pk=e.target.closest('[data-npick]');
-  if(pk&&d){const i=+pk.dataset.npick,cat=allCatalog();if(!cat.length)return toast('Belum ada barang di tab Setting');
+  if(pk&&d){const i=+pk.dataset.npick,cat=allCatalog();if(!cat.length)return toast('Belum ada barang di Pengaturan');
     pickItem(c=>{d.items[i].code=c.code;renderNewPO()},cat);return}
   const rm=e.target.closest('[data-nrm]');if(rm&&d){d.items.splice(+rm.dataset.nrm,1);renderNewPO();return}
   if(e.target.closest('#poNAdd')&&d){d.items.push({code:'',qty:''});renderNewPO();return}
@@ -2820,7 +2926,7 @@ function previewImport(bi,list,skipped){
   }
 const upd_=()=>{save();renderData();renderAll()};
 
-const APPV='v2.4.3';
+const APPV='v2.5.2';
 $('appV').textContent=APPV;
 $('appUpd').onclick=async()=>{
   if(NATIVE){toast('Memeriksa pembaruan…');await apkCheck(true);return}
@@ -2835,7 +2941,7 @@ const EN={
 'Isi Email':'Email Content','Salam':'Greeting','Isi':'Content','Penutup':'Closing','Lampiran':'Attachments','Catatan':'Notes','Subjek':'Subject','Surat':'Letter',
 'Barang & Jumlah':'Items & Quantity','Tampil di email':'Show in email','Tambah Gambar / PDF / File':'Add Image / PDF / File','Kosongkan Form Order':'Clear Order Form',
 'Ketuk nama:':'Tap a name:','→ kosong':'→ none','Pilih merk dulu':'Select a brand first','Pilih barang':'Select item','Jumlah':'Qty','Tambah Barang':'Add Item','Satuan':'Unit',
-'OK → Buka Outlook':'OK → Open Outlook','OK → Buat email SPH':'OK → Create SPH email','OK → Buat Email Sponsorship':'OK → Create Sponsorship Email','OK → Bagikan ke Outlook (+ lampiran)':'OK → Share to Outlook (+ attachment)',
+'Kirim ke Outlook':'OK → Open Outlook','Buat email SPH':'OK → Create SPH email','Buat email Sponsor':'OK → Create Sponsorship Email','Kirim ke Outlook + lampiran':'OK → Share to Outlook (+ attachment)',
 '— pilih —':'— select —','— Pilih —':'— Select —','Isi manual…':'Enter manually…','Pilih jenis order':'Select order type','Pilih merk':'Select brand','Pilih rumah sakit':'Select hospital',
 'Pilih minimal 1 penerima (To)':'Select at least 1 recipient (To)','Isi barang dan jumlah':'Fill in items and quantity','Ketuk untuk lihat':'Tap to view',
 'Hapus baris':'Delete row','Hapus lampiran':'Delete attachment','Hapus isi kolom':'Clear field','Pilih barang dari daftar':'Pick from list','Pilih dari daftar':'Pick from list',
@@ -2852,7 +2958,7 @@ const EN={
 'Tabel tersalin otomatis, lalu email baru terbuka. Tekan lama di badan email, pilih Tempel.':'The table is copied automatically, then a new email opens. Long-press in the body and choose Paste.',
 'Membuka Outlook lewat tautan web dengan tabel langsung di badan email (bisa di aplikasi atau browser).':'Opens Outlook through a web link with the table in the email body (app or browser).',
 'Teks biasa tanpa garis tabel, langsung terisi. Cadangan kalau trial lain gagal.':'Plain text without table lines, filled in directly. A fallback if the others fail.',
-'Paling lengkap lewat File Email (.eml).':'Most complete via Email File (.eml).','Reset Semua Kolom':'Reset All Fields','Kosongkan':'Clear',
+'Paling lengkap lewat File Email (.eml).':'Most complete via Email File (.eml).','Kosongkan Semua Kolom':'Reset All Fields','Kosongkan':'Clear',
 /* Sponsor */
 'Template Excel':'Excel Template','Pilih File Template (.xlsx)':'Choose Template File (.xlsx)','Ganti File Template':'Change Template File','Hapus':'Delete','Tersimpan di HP ini':'Stored on this phone',
 'Pilih file Form Sponsorship (.xlsx) sekali saja.':'Choose the Sponsorship Form (.xlsx) once.','Type & Organizer':'Type & Organizer','Event Organizer':'Event Organizer','Lampiran Tambahan':'Additional Attachments',
@@ -2866,20 +2972,20 @@ const EN={
 'Total PO':'Total PO','Total Qty':'Total Qty','Nominal':'Amount','Belum lengkap':'Incomplete','Semua Produk':'All Products','Tampilkan yang belum':'Show unpriced','Tampilkan semua':'Show all',
 'Harga standar':'Standard price','Harga RS ini':'Price for this hospital','Isi harga':'Set price','tanpa harga':'no price','Unduh CSV':'Download CSV','Kembali ke Beranda':'Back to Home','Batal, kembali ke Beranda':'Cancel, back to Home',
 'Item yang Dipesan':'Ordered Items','Riwayat PO (tanggal)':'PO History (dates)','Per Rumah Sakit':'Per Hospital','Jumlah PO':'PO Count','Jumlah RS':'Hospital Count','Belum ada PO tercatat':'No POs recorded yet',
-'Belum ada PO tercatat.':'No POs recorded yet.','Setiap kali Anda menekan OK di tab Order, order itu otomatis tercatat di sini.':'Every time you tap OK in the Order tab, that order is recorded here automatically.',
+'Belum ada PO tercatat.':'No POs recorded yet.','Setiap kali Anda mengirim order ke Outlook, order itu otomatis tercatat di sini.':'Every time you tap OK in the Order tab, that order is recorded here automatically.',
 'Tidak ada PO yang cocok dengan pencarian atau periode ini.':'No POs match this search or period.','Semua produk sudah berharga.':'All products have prices.','Semua RS sudah berharga.':'All hospitals have prices.',
 'PO Manual':'Manual PO','Catat PO di luar aplikasi atau PO lama.':'Record a PO made outside the app, or an old PO.','Tanggal PO':'PO Date','Simpan PO':'Save PO','Pakai lagi':'Reuse','Pakai lagi untuk order baru':'Reuse for a new order','Hapus PO':'Delete PO',
 'Untuk semua RS tanpa harga sendiri.':'For all hospitals without their own price.','Cari PO':'Search PO','Rumah Sakit / Instansi':'Hospital / Institution','Nama RS manual':'Hospital name (manual)',
 /* Setting */
 'Format Subjek':'Subject Format','Kalimat Isi Email':'Email Texts','Kontak Penerima':'Recipient Contacts','Merk & Barang':'Brands & Items','Kategori Barang':'Item Categories','Cadangan Data':'Data Backup','Hapus Semua Data':'Delete All Data',
 'Bahasa':'Language','Tentang':'About','Dibuat oleh':'Made by','For personal purpose only.':'For personal purpose only.','Versi':'Version','Perbarui Aplikasi Sekarang':'Update App Now','Data Anda tidak dihapus.':'Your data is not deleted.',
-'Aktifkan integrasi Data PO':'Enable PO Data integration','Hapus Semua Riwayat PO':'Delete All PO History','halaman PO muncul dan setiap order yang dibuat (tombol OK di tab Order) otomatis tercatat.':'the PO page appears and every order you create (OK button in the Order tab) is recorded automatically.',
-'halaman PO disembunyikan dan order tidak dicatat. Riwayat lama tidak dihapus.':'the PO page is hidden and orders are not recorded. Old history is kept.','Data tersimpan di HP ini saja.':'Data is stored on this phone only.','Data tersimpan di HP ini saja. Cadangan berupa satu file (termasuk template Excel) yang disimpan ke folder Download, lalu bisa langsung dibagikan, mis. ke WhatsApp.':'Data is stored on this phone only. A backup is a single file (including the Excel template) saved to the Download folder, which you can then share right away, e.g. to WhatsApp.','Cek Pembaruan':'Check for Updates','Memeriksa pembaruan…':'Checking for updates…','Pembaruan Tersedia':'Update Available','Nanti':'Later','Perbarui':'Update','Mengunduh…':'Downloading…','Ikuti layar pemasangan Android, lalu buka InLook lagi.':'Follow the Android install screen, then open InLook again.','Izinkan InLook memasang aplikasi di layar pengaturan yang terbuka, kembali ke sini, lalu ketuk Perbarui lagi.':'Allow InLook to install apps on the settings screen that opened, come back here, then tap Update again.','Versi aplikasi tidak terbaca':'App version could not be read','Tampilan':'Appearance','Tema':'Theme','Otomatis':'Automatic','Terang':'Light','Gelap':'Dark','Warna aksen':'Accent color','Biru':'Blue','Hijau lembut':'Soft green','Tampilan daftar':'List view','Tampilan kisi':'Grid view','Ukuran':'Size','Lampiran siap. Subjek terisi dan nama penerima disalin otomatis: tempel di kolom To/CC. Ketuk Bagikan untuk membuka Outlook.':'Attachments ready. The subject is filled in and the recipient names were copied: paste them into To/CC. Tap Share to open Outlook.','Tekan sekali lagi untuk keluar':'Press again to exit','Pasang':'Install','Coba lagi':'Try again','Izinkan InLook memasang aplikasi di layar pengaturan yang terbuka, kembali ke sini, lalu ketuk Pasang.':'Allow InLook to install apps on the settings screen that opened, come back here, then tap Install.','Geser layar untuk pindah menu':'Swipe to switch menus','Aktif: geser layar ke kiri atau kanan untuk pindah menu, atau ketuk tombol menu di atas. Nonaktif: hanya lewat tombol menu, berguna kalau sering tergeser tanpa sengaja.':'On: swipe left or right to switch menus, or tap the menu buttons above. Off: menu buttons only, useful if you swipe by accident.','Geser layar aktif':'Swipe is on','Geser layar nonaktif, pakai tombol menu':'Swipe is off, use the menu buttons','Ubah nama':'Rename','Ubah Nama':'Rename','Nama file':'File name','Nama tidak boleh kosong':'Name cannot be empty','Beri izin':'Grant access','InLook perlu izin mengubah isi folder ini. Ketuk Beri izin, pilih folder yang sama, lalu ketuk Gunakan folder ini.':'InLook needs permission to modify this folder. Tap Grant access, choose the same folder, then tap Use this folder.','Perbarui APK ke versi terbaru dulu (Setting → Tentang → Cek Pembaruan).':'Update the APK to the latest version first (Setting → About → Check for Updates).','Tambahkan folder yang sering dipakai, mis. Download atau folder SPH. File di dalamnya bisa dicari, diurutkan, disaring, dibuka, diganti namanya, atau dikirim lewat WhatsApp dan Email. Android tidak mengizinkan memilih folder Download itu sendiri; pilih subfolder di dalamnya atau folder lain.':'Add the folders you use often, e.g. an SPH folder. Their files can be searched, sorted, filtered, opened, renamed, or sent via WhatsApp and Email. Android does not allow choosing the Download folder itself; pick a subfolder inside it or another folder.','Opsi':'Options','Pratinjau belum tersedia untuk tipe file ini.':'Preview is not available for this file type.','Buka dengan aplikasi lain':'Open with another app','Butuh internet untuk memuat penampil PDF':'Internet is needed to load the PDF viewer','Tahan file untuk pratinjau, ketuk untuk opsi':'Press and hold a file to preview, tap for options','Latar':'Background','Abu lembut':'Soft gray','Putih tenang':'Calm white','Simpan Cadangan':'Save Backup','File':'Files','Folder Lampiran':'Attachment Folder','Saat menambah lampiran, pemilih file langsung terbuka di folder default ini. Folder lain yang sering dipakai diatur di menu File.':'When you add an attachment, the file picker opens directly in this default folder. Other frequently used folders are managed in the Files menu.','Pilih Folder Default':'Choose Default Folder','Hapus Default':'Clear Default','Fitur ini hanya ada di aplikasi Android (APK).':'This feature is only available in the Android app (APK).','Belum ada folder default. Pemilih file akan terbuka di lokasi terakhir.':'No default folder yet. The file picker opens at its last location.','Folder default lampiran':'Default attachment folder','Menu File membaca folder di HP dan hanya tersedia di aplikasi Android (APK) InLook.':'The Files menu reads folders on this phone and is only available in the InLook Android app (APK).','Belum ada folder':'No folders yet','Tambahkan folder yang sering dipakai, mis. Download atau folder SPH. File di dalamnya bisa dicari, diurutkan, disaring, dibuka, atau dikirim lewat WhatsApp dan Email.':'Add the folders you use often, e.g. Download or an SPH folder. Their files can be searched, sorted, filtered, opened, or sent via WhatsApp and Email.','Pilih Folder':'Choose Folder','Cari nama file':'Search file name','Cari file':'Search files','Hapus pencarian':'Clear search','Urutkan':'Sort','Nama':'Name','Tipe':'Type','Tanggal':'Date','Ukuran':'Size','Muat ulang':'Reload','Urut naik':'Ascending','Urut turun':'Descending','Arah urutan':'Sort direction','Naik satu folder':'Up one folder','Gambar':'Images','Lainnya':'Other','Folder':'Folder','Membaca folder…':'Reading folder…','Coba lagi':'Try again','Pilih ulang folder':'Choose folder again','Folder ini kosong.':'This folder is empty.','Tidak ada file yang cocok.':'No matching files.','Kelola Folder':'Manage Folders','Kelola folder':'Manage folders','Tambah folder':'Add folder','Jadikan default':'Make default','Default':'Default','Belum ada folder.':'No folders yet.','Menghapus hanya melepas folder dari daftar, isi file tidak dihapus.':'Removing only detaches the folder from the list; the files are not deleted.','Hapus folder':'Remove folder','Hapus folder dari daftar':'Remove folder from list','Buka':'Open','Kirim via WhatsApp':'Send via WhatsApp','Kirim via Email (Outlook)':'Send via Email (Outlook)','Bagikan ke aplikasi lain':'Share to another app','Membaca file…':'Reading file…','Folder default dihapus':'Default folder cleared','Fitur folder hanya ada di aplikasi Android':'Folder features are only available in the Android app','Tampilan menu':'Menu','Menu':'Menu','Lampiran siap. Penerima dan subjek sudah terisi. Ketuk Bagikan untuk membuka Outlook.':'Attachments ready. Recipients and subject are filled in. Tap Share to open Outlook.','Pulihkan dari File':'Restore from File','Cara lain tanpa file:':'Other way, no file:','File cadangan tidak valid':'Invalid backup file','Pulihkan Cadangan':'Restore Backup','Pulihkan':'Restore','Data dipulihkan':'Data restored','Gagal menyimpan data':'Failed to save data','Salin Data':'Copy Data','Tempel Data':'Paste Data',
+'Catat setiap order ke Data PO':'Enable PO Data integration','Hapus Semua Riwayat PO':'Delete All PO History','halaman Data PO muncul dan setiap order yang dikirim ke Outlook otomatis tercatat.':'the PO page appears and every order you create (OK button in the Order tab) is recorded automatically.',
+'halaman PO disembunyikan dan order tidak dicatat. Riwayat lama tidak dihapus.':'the PO page is hidden and orders are not recorded. Old history is kept.','Data tersimpan di HP ini saja.':'Data is stored on this phone only.','Data tersimpan di HP ini saja. Cadangan berupa satu file (termasuk template Excel) yang disimpan ke folder Download, lalu bisa langsung dibagikan, mis. ke WhatsApp.':'Data is stored on this phone only. A backup is a single file (including the Excel template) saved to the Download folder, which you can then share right away, e.g. to WhatsApp.','Cek Pembaruan':'Check for Updates','Memeriksa pembaruan…':'Checking for updates…','Pembaruan Tersedia':'Update Available','Nanti':'Later','Perbarui':'Update','Mengunduh…':'Downloading…','Ikuti layar pemasangan Android, lalu buka InLook lagi.':'Follow the Android install screen, then open InLook again.','Izinkan InLook memasang aplikasi di layar pengaturan yang terbuka, kembali ke sini, lalu ketuk Perbarui lagi.':'Allow InLook to install apps on the settings screen that opened, come back here, then tap Update again.','Versi aplikasi tidak terbaca':'App version could not be read','Tampilan':'Appearance','Tema':'Theme','Otomatis':'Automatic','Terang':'Light','Gelap':'Dark','Warna aksen':'Accent color','Biru':'Blue','Hijau lembut':'Soft green','Tampilan daftar':'List view','Tampilan kisi':'Grid view','Ukuran':'Size','Lampiran siap. Subjek terisi dan nama penerima disalin otomatis: tempel di kolom To/CC. Ketuk Bagikan untuk membuka Outlook.':'Attachments ready. The subject is filled in and the recipient names were copied: paste them into To/CC. Tap Share to open Outlook.','Tekan sekali lagi untuk keluar':'Press again to exit','Pasang':'Install','Coba lagi':'Try again','Izinkan InLook memasang aplikasi di layar pengaturan yang terbuka, kembali ke sini, lalu ketuk Pasang.':'Allow InLook to install apps on the settings screen that opened, come back here, then tap Install.','Geser layar untuk pindah menu':'Swipe to switch menus','Aktif: geser layar ke kiri atau kanan untuk pindah halaman. Nonaktif: pindah lewat tombol kembali dan Beranda, berguna kalau sering tergeser tanpa sengaja.':'On: swipe left or right to switch menus, or tap the menu buttons above. Off: menu buttons only, useful if you swipe by accident.','Geser layar aktif':'Swipe is on','Geser layar nonaktif, pakai tombol menu':'Swipe is off, use the menu buttons','Ubah nama':'Rename','Ubah Nama':'Rename','Nama file':'File name','Nama tidak boleh kosong':'Name cannot be empty','Beri izin':'Grant access','InLook perlu izin mengubah isi folder ini. Ketuk Beri izin, pilih folder yang sama, lalu ketuk Gunakan folder ini.':'InLook needs permission to modify this folder. Tap Grant access, choose the same folder, then tap Use this folder.','Perbarui APK ke versi terbaru dulu (Pengaturan → Tentang → Cek Pembaruan).':'Update the APK to the latest version first (Setting → About → Check for Updates).','Tambahkan folder yang sering dipakai, mis. Download atau folder SPH. File di dalamnya bisa dicari, diurutkan, disaring, dibuka, diganti namanya, atau dikirim lewat WhatsApp dan Email. Android tidak mengizinkan memilih folder Download itu sendiri; pilih subfolder di dalamnya atau folder lain.':'Add the folders you use often, e.g. an SPH folder. Their files can be searched, sorted, filtered, opened, renamed, or sent via WhatsApp and Email. Android does not allow choosing the Download folder itself; pick a subfolder inside it or another folder.','Opsi':'Options','Pratinjau belum tersedia untuk tipe file ini.':'Preview is not available for this file type.','Buka dengan aplikasi lain':'Open with another app','Butuh internet untuk memuat penampil PDF':'Internet is needed to load the PDF viewer','Tahan file untuk pratinjau, ketuk untuk opsi':'Press and hold a file to preview, tap for options','Latar':'Background','Abu lembut':'Soft gray','Putih tenang':'Calm white','Simpan Cadangan':'Save Backup','File':'Files','Folder Lampiran':'Attachment Folder','Saat menambah lampiran, pemilih file langsung terbuka di folder default ini. Folder lain yang sering dipakai diatur di menu File.':'When you add an attachment, the file picker opens directly in this default folder. Other frequently used folders are managed in the Files menu.','Pilih Folder Default':'Choose Default Folder','Hapus Default':'Clear Default','Fitur ini hanya ada di aplikasi Android (APK).':'This feature is only available in the Android app (APK).','Belum ada folder default. Pemilih file akan terbuka di lokasi terakhir.':'No default folder yet. The file picker opens at its last location.','Folder default lampiran':'Default attachment folder','Menu File membaca folder di HP dan hanya tersedia di aplikasi Android (APK) InLook.':'The Files menu reads folders on this phone and is only available in the InLook Android app (APK).','Belum ada folder':'No folders yet','Tambahkan folder yang sering dipakai, mis. Download atau folder SPH. File di dalamnya bisa dicari, diurutkan, disaring, dibuka, atau dikirim lewat WhatsApp dan Email.':'Add the folders you use often, e.g. Download or an SPH folder. Their files can be searched, sorted, filtered, opened, or sent via WhatsApp and Email.','Pilih Folder':'Choose Folder','Cari nama file':'Search file name','Cari file':'Search files','Hapus pencarian':'Clear search','Urutkan':'Sort','Nama':'Name','Tipe':'Type','Tanggal':'Date','Ukuran':'Size','Muat ulang':'Reload','Urut naik':'Ascending','Urut turun':'Descending','Arah urutan':'Sort direction','Naik satu folder':'Up one folder','Gambar':'Images','Lainnya':'Other','Folder':'Folder','Membaca folder…':'Reading folder…','Coba lagi':'Try again','Pilih ulang folder':'Choose folder again','Folder ini kosong.':'This folder is empty.','Tidak ada file yang cocok.':'No matching files.','Kelola Folder':'Manage Folders','Kelola folder':'Manage folders','Tambah folder':'Add folder','Jadikan default':'Make default','Default':'Default','Belum ada folder.':'No folders yet.','Menghapus hanya melepas folder dari daftar, isi file tidak dihapus.':'Removing only detaches the folder from the list; the files are not deleted.','Hapus folder':'Remove folder','Hapus folder dari daftar':'Remove folder from list','Buka':'Open','Kirim via WhatsApp':'Send via WhatsApp','Kirim via Email (Outlook)':'Send via Email (Outlook)','Bagikan ke aplikasi lain':'Share to another app','Membaca file…':'Reading file…','Folder default dihapus':'Default folder cleared','Fitur folder hanya ada di aplikasi Android':'Folder features are only available in the Android app','Tampilan menu':'Menu','Menu':'Menu','Lampiran siap. Penerima dan subjek sudah terisi. Ketuk Bagikan untuk membuka Outlook.':'Attachments ready. Recipients and subject are filled in. Tap Share to open Outlook.','Pulihkan dari File':'Restore from File','Cara lain tanpa file:':'Other way, no file:','File cadangan tidak valid':'Invalid backup file','Pulihkan Cadangan':'Restore Backup','Pulihkan':'Restore','Data dipulihkan':'Data restored','Gagal menyimpan data':'Failed to save data','Salin Data':'Copy Data','Tempel Data':'Paste Data',
 'Menghapus semua data di HP ini secara permanen.':'Permanently deletes all data on this phone.','Tambah Teks Tetap':'Add Fixed Text','Pemisah Antar Barang':'Item Separator','Email Order':'Order Email','Email SPH':'SPH Email',
 'Tambah Kontak':'Add Contact','Tambah Merk':'Add Brand','Tambah Jenis':'Add Type','Tambah Kategori':'Add Category','Tambah RS':'Add Hospital','Tempel Daftar Barang':'Paste Item List','Ubah':'Edit','Hapus barang':'Delete item',
 'tanpa email (ditulis nama)':'no email (name is used)','Tampil di halaman Order (ketuk untuk sembunyikan)':'Shown on the Order page (tap to hide)','Disembunyikan (ketuk untuk tampilkan)':'Hidden (tap to show)',
 'Tampil (ketuk untuk sembunyikan)':'Shown (tap to hide)','Sembunyi (ketuk untuk tampilkan)':'Hidden (tap to show)','Separator':'Separator','Separator sebelum bagian ini':'Separator before this part','Teks':'Text','Tahan lalu geser untuk mengurutkan':'Hold and drag to reorder','Geser untuk mengurutkan':'Drag to reorder',
-'Nama':'Name','Email':'Email','Nama Merk':'Brand Name','Nama Jenis':'Type Name','Nama Kategori':'Category Name','Hapus MERK beserta semua barangnya':'Delete BRAND with all its items','Ubah nama MERK':'Rename BRAND',
+'Nama':'Name','Email':'Email','Nama Merk':'Brand Name','Nama Jenis':'Type Name','Nama Kategori':'Category Name','Hapus merk beserta semua barangnya':'Delete BRAND with all its items','Ubah nama merk':'Rename BRAND',
 'Format tanggal':'Date format','Tambah barang':'Add item',
 /* dialog titles & misc */
 'Kontak Baru':'New Contact','Ubah Kontak':'Edit Contact','Jenis Baru':'New Type','Ubah Jenis':'Edit Type','Merk Baru':'New Brand','Ubah Nama Merk':'Rename Brand','Kategori Baru':'New Category','Ubah Kategori':'Edit Category',
@@ -2889,10 +2995,10 @@ const EN={
 'Pencarian gagal. Perlu koneksi internet.':'Search failed. An internet connection is required.','Tidak ditemukan. Ubah kata kunci di atas lalu cari lagi.':'Not found. Change the keyword above and search again.',
 'Pilih yang sesuai, lalu periksa lagi (data OpenStreetMap).':'Pick the best match, then double-check (OpenStreetMap data).','Tempel hasil "Salin data"':'Paste the "Copy Data" result',
 'Satu produk per baris, kode di dalam tanda kurung:':'One product per line, code inside parentheses:','Periksa kode dan nama, lalu tekan Impor.':'Check the code and name, then tap Import.',
-'Tidak ada item. Tambah di tab Setting, bagian Merk dan Barang.':'No items. Add them in the Settings tab, under Brands & Items.','Belum ada SPH tersimpan.':'No saved SPH yet.','SPH baru (form kosong)':'New SPH (empty form)',
+'Tidak ada item. Tambah di Pengaturan, bagian Merk dan Barang.':'No items. Add them in the Settings tab, under Brands & Items.','Belum ada SPH tersimpan.':'No saved SPH yet.','SPH baru (form kosong)':'New SPH (empty form)',
 'SPH sudah dibuat':'SPH Created','SPH ini sudah tersimpan otomatis di Daftar. Pilih Hapus kalau tidak diperlukan, dan form akan dikosongkan.':'This SPH was saved automatically to the List. Choose Delete if you do not need it, and the form will be cleared.',
-'Belum ada kontak yang ditampilkan. Atur di tab Setting.':'No contacts shown. Set them up in the Settings tab.','Belum ada merk. Tambah di tab Setting.':'No brands yet. Add them in the Settings tab.','Belum ada jenis order. Tambah di tab Setting.':'No order types yet. Add them in the Settings tab.',
-'Belum ada barang di tab Setting':'No items in the Settings tab yet','Sudah ada':'Already exists','Isi nama':'Enter a name','Isi item code':'Enter the item code','Isi nama instansi':'Enter the institution name','Isi nama instansi dulu':'Enter the institution name first',
+'Belum ada kontak yang ditampilkan. Atur di Pengaturan.':'No contacts shown. Set them up in the Settings tab.','Belum ada merk. Tambah di Pengaturan.':'No brands yet. Add them in the Settings tab.','Belum ada jenis order. Tambah di Pengaturan.':'No order types yet. Add them in the Settings tab.',
+'Belum ada barang di Pengaturan':'No items in the Settings tab yet','Sudah ada':'Already exists','Isi nama':'Enter a name','Isi item code':'Enter the item code','Isi nama instansi':'Enter the institution name','Isi nama instansi dulu':'Enter the institution name first',
 'Isi minimal 1 item':'Fill in at least 1 item','Isi minimal 1 barang beserta jumlahnya':'Fill in at least 1 item with its quantity','Pilih atau isi rumah sakit dulu':'Select or enter a hospital first','Isi teksnya':'Enter the text','Format email salah':'Invalid email format','Format email salah.':'Invalid email format.',
 'Item code sudah ada':'Item code already exists','Data tidak valid':'Invalid data','Dibatalkan':'Cancelled','Ganti semua data di HP ini?':'Replace all data on this phone?',
 'Tercatat di Data PO':'Recorded in PO Data','PO dihapus':'PO deleted','PO manual tersimpan':'Manual PO saved','Riwayat PO dihapus':'PO history deleted','Template dihapus':'Template deleted','Template disimpan di HP ini':'Template saved on this phone',
@@ -2906,9 +3012,9 @@ const EN={
 'Lampiran siap. Ketuk Bagikan, lalu pilih Outlook.':'Attachments ready. Tap Share, then choose Outlook.','Lampiran siap. Daftar penerima (To) sudah disalin: tempel di kolom To. Ketuk Bagikan, lalu pilih Outlook.':'Attachments ready. The recipient list (To) was copied: paste it into the To field. Tap Share, then choose Outlook.',
 'Form SPH saat ini belum disimpan. Tetap buat SPH baru?':'The current SPH form is not saved. Create a new SPH anyway?','Form SPH saat ini belum disimpan. Tetap buka SPH lain?':'The current SPH form is not saved. Open another SPH anyway?',
 'Hapus kelompok ini beserta item-nya?':'Delete this group with its items?','Hapus SPH ini dari daftar tersimpan dan kosongkan form?':'Delete this SPH from the saved list and clear the form?','Kosongkan form tanpa menyimpan?':'Clear the form without saving?',
-'Reset Form Order':'Reset Order Form','Semua kolom order dikosongkan. Penerima tetap tersimpan.':'All order fields are cleared. Recipients are kept.','Reset Semua Kolom SPH':'Reset All SPH Fields',
+'Reset Form Order':'Reset Order Form','Semua kolom order dikosongkan. Penerima tetap tersimpan.':'All order fields are cleared. Recipients are kept.','Kosongkan Semua Kolom SPH':'Reset All SPH Fields',
 'Semua kolom SPH dikosongkan, termasuk surat dan pilihan penerima. SPH yang sudah tersimpan tidak terhapus.':'All SPH fields are cleared, including the letter and recipient choices. Saved SPH are not deleted.',
-'Reset Semua Kolom Sponsorship':'Reset All Sponsorship Fields','Semua kolom sponsorship dikosongkan, termasuk pilihan penerima. File template tetap tersimpan.':'All sponsorship fields are cleared, including recipient choices. The template file is kept.',
+'Kosongkan Semua Kolom Sponsorship':'Reset All Sponsorship Fields','Semua kolom sponsorship dikosongkan, termasuk pilihan penerima. File template tetap tersimpan.':'All sponsorship fields are cleared, including recipient choices. The template file is kept.',
 'File template dihapus dari HP ini. Isian sponsorship tidak ikut terhapus. Anda bisa memilih file template lagi kapan saja.':'The template file is removed from this phone. Sponsorship entries are not deleted. You can choose a template file again anytime.',
 'Semua data di HP ini dihapus permanen: kontak, merk, barang, RS, SPH tersimpan, template Excel, dan draf. Tidak bisa dibatalkan.':'All data on this phone is permanently deleted: contacts, brands, items, hospitals, saved SPH, Excel template and drafts. This cannot be undone.',
 'Seluruh riwayat PO dihapus permanen dari HP ini. Pengaturan lain tidak berubah.':'All PO history is permanently deleted from this phone. Other settings are unchanged.',
@@ -3107,10 +3213,69 @@ new ResizeObserver(syncSp).observe($('pv'));
 loadDraft();setPv();renderAll();syncSp();restoreTab();applyPOVisibility();$('hVer').textContent=APPV;trNode(document.body);
 </script>
 <script>
+/* InLook v2.5: teks baru untuk mode English + perapian dialog. Dimuat PALING AWAL oleh tools/mkbeta.py */
+(function(){
+try{
+Object.assign(EN,{
+'Belum ada PO untuk diunduh pada periode ini':'No POs to download for this period','(kata dalam {kurung} diisi otomatis dari form)':'(words in {brackets} are filled in from the form)',
+'Kirim ke Outlook':'Send to Outlook','Kirim ke Outlook + lampiran':'Send to Outlook + attachments','Buat email SPH':'Create SPH email','Buat email Sponsor':'Create sponsor email',
+'Setiap kali Anda mengirim order ke Outlook, order itu otomatis tercatat di sini.':'Every order you send to Outlook is recorded here automatically.',
+'halaman Data PO muncul dan setiap order yang dikirim ke Outlook otomatis tercatat.':'the PO data page appears and every order sent to Outlook is recorded automatically.',
+'Catat setiap order ke Data PO':'Log every order in PO data','Ubah nama merk':'Rename brand','Hapus merk beserta semua barangnya':'Delete brand with all its items','Kosongkan Semua Kolom':'Clear all fields',
+'Barang di email':'Items in email','Kode + nama':'Code + name',
+'Aktif: geser layar ke kiri atau kanan untuk pindah halaman. Nonaktif: pindah lewat tombol kembali dan Beranda, berguna kalau sering tergeser tanpa sengaja.':'On: swipe left or right to change page. Off: use the back button and Home, useful if you often swipe by accident.',
+'Gaya mengatur bentuk kartu dan bayangan. Memilih gaya juga mengganti warna aksen.':'Style sets the card shape and shadow. Choosing a style also changes the accent colour.',
+'Beranda':'Home','Pengaturan':'Settings','Kirim cepat':'Quick send','Buat baru':'Create new','Kirim':'Send','Salin':'Copy','Lanjutkan':'Continue',
+'Draf Order belum dikirim':'Unsent order draft','isian tersimpan':'saved entries','Belum ada pintasan':'No shortcuts yet','Buat Order':'Create order','tanpa barang':'no items','event tersimpan':'saved event',
+'Buat satu order, lalu simpan sebagai pintasan agar berikutnya cukup 2 ketukan.':'Create one order, then save it as a shortcut so next time it takes 2 taps.',
+'Kirim order ke Outlook':'Send order to Outlook','Kirim saja':'Just send','Kirim & catat PO':'Send & log PO','Simpan sebagai pintasan':'Save as shortcut','Pintasan sudah ada':'Shortcut already exists','Tersimpan sebagai pintasan':'Saved as shortcut',
+'Subjek':'Subject','Barang':'Items','Lampiran':'Attachments','Kosong':'Empty','Belum ada barang':'No items yet','Tidak ada lampiran':'No attachments','Tidak ada':'None','Cari file…':'Find file…','Pilih lainnya':'Pick another',
+'Penerima':'Recipients','Cari kontak':'Search contacts','Grup':'Groups','Simpan grup':'Save group','Nama grup':'Group name','Isi nama grup':'Enter a group name','Tidak ada kontak.':'No contacts.','tanpa email':'no email','Cari / ubah penerima':'Find / change recipients','Bukan penerima':'Not a recipient',
+'Pilih kontak dulu, lalu simpan sebagai grup':'Select contacts first, then save as a group','Pintasan ini sudah ada':'This shortcut already exists','Disimpan sebagai pintasan. Muncul di Beranda > Kirim cepat.':'Saved as a shortcut. It appears in Home > Quick send.',
+'Sudah dikirim ke Outlook. Form dikosongkan.':'Sent to Outlook. The form was cleared.','Draf dihapus':'Draft deleted','Dihapus':'Deleted',
+'Hapus draf Order?':'Delete order draft?','Isian order yang belum dikirim (merk, jenis, RS, barang, jumlah, catatan, lampiran) dikosongkan. Pilihan penerima tidak berubah.':'Unsent order entries (brand, type, hospital, items, quantity, notes, attachments) are cleared. Recipients stay the same.',
+'Hapus pintasan?':'Delete shortcut?','Pintasan ini dihapus dari Kirim cepat. Data order dan kontak tidak berubah.':'This shortcut is removed from Quick send. Orders and contacts are unchanged.',
+'Hapus event Sponsor?':'Delete sponsor event?','Event ini dihapus dari Kirim cepat. Email yang sudah dikirim tidak terpengaruh.':'This event is removed from Quick send. Emails already sent are not affected.',
+'Hapus SPH tersimpan?':'Delete saved SPH?','SPH ini dihapus permanen dari daftar SPH tersimpan, bukan hanya dari Kirim cepat.':'This SPH is permanently deleted from saved SPH, not only from Quick send.',
+'Buka aplikasi Outlook':'Open the Outlook app','Gaya':'Style','Padat':'Compact','Tenang':'Calm','Redup':'Dim','Tampilan & bahasa':'Look & language','Data kerja':'Work data','Pengiriman':'Sending',
+'Tambah PO':'Add PO','Detail RS':'Hospital details','Detail Produk':'Product details',
+'Selamat pagi':'Good morning','Selamat siang':'Good afternoon','Selamat sore':'Good afternoon','Selamat malam':'Good evening',
+'Pintasan':'Shortcuts','SPH tersimpan':'Saved SPH','PO bulan ini':'POs this month',
+'Email pesanan':'Order email','Penawaran harga':'Price quote','Surat sponsor':'Sponsor letter',
+'Lainnya':'More','Riwayat dan rekap pesanan':'Order history and summary','Lampiran di HP ini':'Attachments on this phone','Cari file lampiran':'Find attachment files','Kontak, merk, tampilan, cadangan':'Contacts, brands, look, backup',
+'Ketuk ⋮ untuk mengubah atau menghapus. Di HP juga bisa digeser ke samping.':'Tap ⋮ to edit or delete. On a phone you can also swipe sideways.',
+'Ubah nama pintasan':'Rename shortcut','Nama pintasan diubah':'Shortcut renamed','Hapus draf':'Delete draft','Ubah atau hapus':'Edit or delete','Event Sponsor':'Sponsor event',
+'Tidak':'None','To = penerima utama · CC = tembusan':'To = main recipient · CC = copy','Kembali, simpan pilihan penerima':'Back, keep recipient choices',
+'Tema, warna, gaya, bahasa':'Theme, colour, style, language','Kontak, merk, barang, RS, subjek, isi email':'Contacts, brands, items, hospitals, subject, email text','Pencatatan PO dan folder lampiran':'PO logging and attachment folder',
+'Kembali ke Data PO':'Back to PO data','Batal, kembali ke Data PO':'Cancel, back to PO data',
+'Ketuk nama untuk memilih. Ketuk 1× = To, 2× = CC, 3× = batal.':'Tap a name to choose. Tap once = To, twice = CC, three times = remove.',
+'Nama sudah ada':'Name already exists','Nama sudah dipakai kontak lain':'Name already used by another contact',
+'Penyimpanan HP penuh: perubahan terakhir belum tersimpan. Hapus lampiran atau SPH lama, lalu coba lagi.':'Phone storage is full: the last change was not saved. Delete old attachments or SPH, then try again.',
+'Kontak dihapus dari daftar penerima. Pintasan dan grup yang memakai nama ini tidak akan mengirim ke kontak ini lagi.':'The contact is removed from recipients. Shortcuts and groups using this name will no longer send to it.',
+'Jenis order ini dihapus dari pilihan. Riwayat PO tidak berubah.':'This order type is removed from the choices. PO history is unchanged.',
+'Kategori ini dihapus dari pilihan SPH.':'This category is removed from the SPH choices.',
+'Merk ini dihapus beserta semua barangnya. Riwayat PO tidak berubah.':'This brand and all its items are deleted. PO history is unchanged.',
+'Item ini dihapus dari daftar barang merk ini. Riwayat PO tidak berubah.':'This item is removed from the brand list. PO history is unchanged.',
+'Rumah sakit atau instansi ini dihapus dari pilihan. Riwayat PO tidak berubah.':'This hospital or institution is removed from the choices. PO history is unchanged.'});
+ENP.unshift([/^Kembali dari (.+)$/,'Back from $1'],[/^Salinan dari (.+)\. Ubah nama dan tanggal\.$/,'Copy of $1. Change the name and date.'],[/^Selesai: (\d+) To, (\d+) CC$/,'Done: $1 To, $2 CC'],[/^Hapus kontak (.+)\?$/,'Delete contact $1?'],[/^Hapus jenis (.+)\?$/,'Delete type $1?'],[/^Hapus kategori (.+)\?$/,'Delete category $1?'],[/^Hapus merk (.+)\?$/,'Delete brand $1?'],[/^Hapus item (.+)\?$/,'Delete item $1?'],[/^Hapus RS (.+)\?$/,'Delete hospital $1?'],[/^Pilihan untuk (.+)$/,'Options for $1']);
+}catch(e){}
+/* Sponsor: label form ikut template Excel (Inggris); beri arti Indonesia kecil di bawahnya. Teks label tidak dipakai untuk mengisi Excel. */
+try{if(typeof LANG==='undefined'||LANG!=='en'){
+  const ID={'Event Name':'Nama acara','Event Date':'Tanggal acara','Event Location':'Lokasi acara','Manufacturer':'Prinsipal / pabrikan','Objective of Event':'Tujuan acara','No. of Participants':'Jumlah peserta',
+    'Payable To':'Dibayar kepada','Bank Name':'Nama bank','Bank Account Name':'Nama pemilik rekening','Bank Account Nos.':'Nomor rekening','Payment Due Date':'Batas tanggal bayar',
+    'Type':'Jenis acara','Event Organizer':'Penyelenggara','Type & Organizer':'Jenis & penyelenggara','Target Group':'Sasaran peserta','Cost of Event':'Biaya acara','Cost Sharing':'Pembagian biaya','Tax Purpose':'Data pajak',
+    'Transmedic':'porsi Transmedic','Manufacturer / Participant':'porsi prinsipal / peserta'};
+  const sp=document.getElementById('vSpon');
+  if(sp)sp.querySelectorAll('.fr>label, .card>h3, .card>.mut').forEach(el=>{const t=el.textContent.replace(/\s+/g,' ').trim(),v=ID[t];if(v&&!el.querySelector('.v2-idh'))el.insertAdjacentHTML('beforeend',' <small class="v2-idh">'+v+'</small>')});
+}}catch(e){}
+/* tombol merah di dialog hanya untuk konfirmasi hapus; hilang saat dialog ditutup */
+const dl=document.getElementById('dlg');if(dl)dl.addEventListener('close',()=>{const o=document.getElementById('dOk');if(o)o.classList.remove('v2-danger')});
+})();
+
 /* InLook v2 beta: Beranda, pintasan, lembar kirim (+ pilihan PO), pilih penerima, gaya. Dibuat tools/mkbeta.py */
 (function(){
 const g=id=>document.getElementById(id);
-const IC={check:'circle-check',outlook:'envelope',trash:'trash-can',mail:'envelope-open-text',doc:'file-invoice-dollar',cal:'handshake',send:'paper-plane',clock:'clock-rotate-left',folder:'folder-open',dl:'floppy-disk',copy:'copy',warn:'triangle-exclamation',plus:'plus'};
+const IC={check:'circle-check',outlook:'envelope',trash:'trash-can',mail:'envelope-open-text',doc:'file-invoice-dollar',cal:'handshake',send:'paper-plane',clock:'clock-rotate-left',folder:'folder-open',dl:'floppy-disk',gear:'gear',more:'ellipsis-vertical',copy:'copy',warn:'triangle-exclamation',plus:'plus'};
 const fa=n=>`<i class="fa-solid fa-${IC[n]||n}"></i>`;
 
 D.shortcuts=Array.isArray(D.shortcuts)?D.shortcuts:[];D.groups=Array.isArray(D.groups)?D.groups:[];D.events=Array.isArray(D.events)?D.events:[];
@@ -3135,25 +3300,34 @@ const subjOrder=()=>{try{return subject()}catch(e){return''}};
 
 /* ---------- Beranda ---------- */
 function scLabel(s){return [s.brand,s.jenis,s.rs].filter(Boolean).join(' · ')||s.name}
+function heroHtml(){
+  const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
+  let tgl='';try{tgl=new Date().toLocaleDateString(LANG==='en'?'en-GB':'id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+  const ym=todayISO().slice(0,7),poM=D.po&&D.po.on?(D.po.rows||[]).filter(r=>String(r.date||'').slice(0,7)===ym).length:-1;
+  const st=[[D.shortcuts.length,'Pintasan'],[(D.sph.saved||[]).length,'SPH tersimpan']];if(poM>=0)st.push([poM,'PO bulan ini']);
+  return `<div class="v2-hero"><div class="v2-hi"><span class="v2-hs">${esc2(sal)}</span><span class="v2-hd">${esc2(tgl)}</span></div><div class="v2-stats">${st.map(([n,l])=>`<span class="v2-stat"><b>${n}</b><small>${l}</small></span>`).join('')}</div></div>`}
+function moreBtn(v,label){return `<button class="v2-mo" data-mo="${esc2(v)}" aria-label="Pilihan untuk ${esc2(label)}" title="Ubah atau hapus">${fa('more')}</button>`}
 function renderBeranda(){
   const el=g('vHome');
   const sph=(D.sph.saved||[]).slice().sort((a,b)=>b.ts-a.ts).slice(0,2);
   let rows='';
   D.shortcuts.slice(0,5).forEach(s=>{
-    const items=(s.items||[]).map(i=>i.item+(i.qty?' ×'+i.qty:'')).join(', ');
-    rows+=`<div class="v2-row" data-del="sc:${esc2(s.id)}"><span class="v2-l"><b>${esc2(s.name||scLabel(s))}</b><small><span class="v2-tag">Order</span>${esc2(items||'tanpa barang')}</small></span><button class="v2-btn v2-p" data-sc="${esc2(s.id)}">${fa('send')}Kirim</button></div>`});
-  sph.forEach(it=>{const f=it.snap.form||{};
-    rows+=`<div class="v2-row" data-del="sph:${esc2(it.id)}"><span class="v2-l"><b>${esc2((f.instansi||'SPH')+(f.produk?' · '+f.produk:''))}</b><small><span class="v2-tag">SPH</span>${(it.snap.groups||[]).reduce((n,x)=>n+(x.items||[]).length,0)} item</small></span><button class="v2-btn v2-t" data-spc="${esc2(it.id)}">${fa('copy')}Salin</button></div>`});
-  D.events.slice(0,2).forEach(ev=>{rows+=`<div class="v2-row" data-del="ev:${esc2(ev.id)}"><span class="v2-l"><b>${esc2(ev.name)}</b><small><span class="v2-tag">Sponsor</span>${esc2(ev.form.manufacturer||'event tersimpan')}</small></span><button class="v2-btn v2-t" data-evc="${esc2(ev.id)}">${fa('copy')}Salin</button></div>`});
+    const items=(s.items||[]).map(i=>i.item+(i.qty?' ×'+i.qty:'')).join(', '),t=s.name||scLabel(s);
+    rows+=`<div class="v2-row" data-del="sc:${esc2(s.id)}"><span class="v2-av">${fa('mail')}</span><span class="v2-l"><b>${esc2(t)}</b><small><span class="v2-tag">Order</span>${esc2(items||'tanpa barang')}</small></span><button class="v2-btn v2-p" data-sc="${esc2(s.id)}">${fa('send')}Kirim</button>${moreBtn('sc:'+s.id,t)}</div>`});
+  sph.forEach(it=>{const f=it.snap.form||{},t=(f.instansi||'SPH')+(f.produk?' · '+f.produk:'');
+    rows+=`<div class="v2-row" data-del="sph:${esc2(it.id)}"><span class="v2-av">${fa('doc')}</span><span class="v2-l"><b>${esc2(t)}</b><small><span class="v2-tag">SPH</span>${(it.snap.groups||[]).reduce((n,x)=>n+(x.items||[]).length,0)} item</small></span><button class="v2-btn v2-t" data-spc="${esc2(it.id)}">${fa('copy')}Salin</button>${moreBtn('sph:'+it.id,t)}</div>`});
+  D.events.slice(0,2).forEach(ev=>{rows+=`<div class="v2-row" data-del="ev:${esc2(ev.id)}"><span class="v2-av">${fa('cal')}</span><span class="v2-l"><b>${esc2(ev.name)}</b><small><span class="v2-tag">Sponsor</span>${esc2(ev.form.manufacturer||'event tersimpan')}</small></span><button class="v2-btn v2-t" data-evc="${esc2(ev.id)}">${fa('copy')}Salin</button>${moreBtn('ev:'+ev.id,ev.name)}</div>`});
   const quick=rows?`<div class="v2-list">${rows}</div>`:`<div class="v2-list"><div class="v2-empty">${fa('send')}<b>Belum ada pintasan</b><p>Buat satu order, lalu simpan sebagai pintasan agar berikutnya cukup 2 ketukan.</p><button class="v2-btn v2-p" data-go="o">Buat Order</button></div></div>`;
-  const strip=draftFilled()?`<div class="v2-strip"><span><strong>Draf Order belum dikirim</strong>${esc2([F.brand,F.jenis].filter(Boolean).join(' · ')||'isian tersimpan')}</span><button class="v2-btn" data-go="o">Lanjutkan</button></div>`:'';
-  const foot=`<div class="v2-foot">${D.po.on?`<button data-go="q">${fa('receipt')}Data PO</button>`:''}${NATIVE?`<button data-go="f">${fa('folder')}File</button>`:''}${NATIVE&&window.openFind?`<button data-findhome="1">${fa('magnifying-glass')}Cari</button>`:''}<button data-go="d">${fa('dl')}Pengaturan</button></div>`;
-  const hint=(strip||rows)?'<div class="mut" style="margin-top:8px">Geser ke kiri atau kanan untuk menghapus draf atau baris Kirim cepat.</div>':'';
-  el.innerHTML=`${strip}<span class="v2-h3">Kirim cepat</span>${quick}${hint}<span class="v2-h3">Buat baru</span><div class="v2-new"><button data-go="o">${fa('mail')}Order</button><button data-go="s">${fa('doc')}SPH</button><button data-go="p">${fa('cal')}Sponsor</button></div>${foot}${window.__BETA?'<div class="mut" style="text-align:center;margin-top:16px">InLook Beta · data terpisah dari versi biasa</div>':''}`}
+  const strip=draftFilled()?`<div class="v2-strip"><span><strong>Draf Order belum dikirim</strong>${esc2([F.brand,F.jenis].filter(Boolean).join(' · ')||'isian tersimpan')}</span><button class="v2-btn" data-go="o">Lanjutkan</button><button class="v2-btn v2-x" data-dd="1" aria-label="Hapus draf" title="Hapus draf">${fa('xmark')}</button></div>`:'';
+  const li=(at,ic,t,sub)=>`<button ${at}><span class="v2-av">${fa(ic)}</span><span class="v2-l"><b>${t}</b><small>${sub}</small></span><i class="fa-solid fa-chevron-right v2-chev"></i></button>`;
+  const foot=`<span class="v2-h3">Lainnya</span><div class="v2-list v2-lain">${D.po.on?li('data-go="q"','receipt','Data PO','Riwayat dan rekap pesanan'):''}${NATIVE?li('data-go="f"','folder','File','Lampiran di HP ini'):''}${NATIVE&&window.openFind?li('data-findhome="1"','magnifying-glass','Cari','Cari file lampiran'):''}${li('data-go="d"','gear','Pengaturan','Kontak, merk, tampilan, cadangan')}</div>`;
+  const hint=rows?'<div class="mut v2-hint">Ketuk ⋮ untuk mengubah atau menghapus. Di HP juga bisa digeser ke samping.</div>':'';
+  el.innerHTML=`${heroHtml()}${strip}<span class="v2-h3">Kirim cepat</span>${quick}${hint}<span class="v2-h3">Buat baru</span><div class="v2-new"><button data-go="o">${fa('mail')}<span>Order</span><small>Email pesanan</small></button><button data-go="s">${fa('doc')}<span>SPH</span><small>Penawaran harga</small></button><button data-go="p">${fa('cal')}<span>Sponsor</span><small>Surat sponsor</small></button></div>${foot}${window.__BETA?'<div class="mut" style="text-align:center;margin-top:16px">InLook Beta · data terpisah dari versi biasa</div>':''}`}
 window.renderBeranda=renderBeranda;
 
 g('vHome').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mo)return rowMenu(b.dataset.mo);
   if(b.dataset.sc)return runShortcut(b.dataset.sc);
   if(b.dataset.spc){sphOpen(b.dataset.spc);if(D.sph.cur===b.dataset.spc){D.sph.cur=null;save();renderCurBar();tab('s')}return}
   if(b.dataset.dd)return askClearDraft();
@@ -3207,10 +3381,10 @@ function saveShortcut(){
 const sheet=document.createElement('div');sheet.id='v2sheet';sheet.className='v2-dim hide';document.body.appendChild(sheet);
 function openSheet(){
   const to=rcpt('to'),cc=rcpt('cc'),bad=to.concat(cc).filter(x=>!x.includes('@'));
-  const items=F.items.map((i,n)=>i.item?`<div class="v2-q"><b>${esc2(i.item)}</b><input inputmode="numeric" data-q="${n}" value="${esc2(i.qty)}" aria-label="Jumlah ${esc2(i.item)}"><span>${esc2(i.unit||'ea')}</span></div>`:'').join('')||'<span class="mut">Belum ada barang</span>';
+  const items=F.items.map((i,n)=>i.item?`<div class="v2-q"><b>${esc2(i.item)}</b><input inputmode="numeric" data-q="${n}" value="${esc2(i.qty)}" placeholder="Jumlah" aria-label="Jumlah ${esc2(i.item)}"><span>${esc2(i.unit||'ea')}</span></div>`:'').join('')||'<span class="mut">Belum ada barang</span>';
   const files=attHtml();
   sheet.innerHTML=`<div class="v2-sheet" role="dialog" aria-modal="true" aria-label="Kirim order ke Outlook"><div class="v2-grab"></div><h4>Kirim order ke Outlook</h4>
-    ${bad.length?`<div class="v2-err" role="alert">${fa('warn')}<div>Belum ada email: ${esc2(bad.join(', '))}. To/CC tidak akan terisi di Outlook. Isi di Pengaturan → Kontak Penerima.</div></div>`:''}
+    ${bad.length?`<div class="v2-err" role="alert">${fa('warn')}<div>Belum ada email: ${esc2(bad.join(', '))}. To/CC tidak akan terisi di Outlook. Isi di Pengaturan → Data kerja → Kontak Penerima.</div></div>`:''}
     <dl style="margin:0"><div class="v2-sum"><dt>To</dt><dd>${to.length?esc2(to.join(', ')):'<span class="mut">Kosong</span>'}</dd></div>
     <div class="v2-sum"><dt>CC</dt><dd>${cc.length?esc2(cc.join(', ')):'<span class="mut">Kosong</span>'}</dd></div>
     <div class="v2-sum"><dt>Subjek</dt><dd>${esc2(subjOrder())}</dd></div>
@@ -3261,9 +3435,9 @@ function rcRender(){
   const q=rcQ.trim().toLowerCase();
   const rows=D.contacts.map((c,i)=>({c,i})).filter(x=>shown(x.c)&&(!q||x.c.name.toLowerCase().includes(q)||(x.c.email||'').toLowerCase().includes(q))).map(({c,i})=>{
     const st=c[rcKey]||'off';
-    return `<div class="v2-row" style="padding-right:8px"><span class="v2-l"><b>${esc2(c.name)}</b>${hasMail(c)?'':'<small style="color:var(--err)">tanpa email</small>'}</span><span class="v2-seg" data-i="${i}"><button class="${st==='to'?'on':''}" data-st="to">To</button><button class="${st==='cc'?'on':''}" data-st="cc">CC</button><button class="${st==='off'?'on n':''}" data-st="off" aria-label="Bukan penerima">–</button></span></div>`}).join('');
+    return `<div class="v2-row" style="padding-right:8px"><span class="v2-l"><b>${esc2(c.name)}</b>${hasMail(c)?'':'<small style="color:var(--err)">tanpa email</small>'}</span><span class="v2-seg" data-i="${i}"><button class="${st==='to'?'on':''}" data-st="to">To</button><button class="${st==='cc'?'on':''}" data-st="cc">CC</button><button class="${st==='off'?'on n':''}" data-st="off" aria-label="Bukan penerima">Tidak</button></span></div>`}).join('');
   const nTo=D.contacts.filter(c=>shown(c)&&c[rcKey]==='to').length,nCc=D.contacts.filter(c=>shown(c)&&c[rcKey]==='cc').length;
-  rc.innerHTML=`<div class="v2-rcin"><div class="v2-rctop"><b>Penerima</b></div><input id="v2rcq" placeholder="Cari kontak" autocomplete="off" value="${esc2(rcQ)}" aria-label="Cari kontak"><span class="v2-h3">Grup</span>${groupChips()}<div class="v2-list" style="margin-top:12px">${rows||'<div class="v2-empty"><p>Tidak ada kontak.</p></div>'}</div></div><div class="v2-rcbar"><button class="v2-btn v2-p" data-done="1">Selesai: ${nTo} To, ${nCc} CC</button></div>`;
+  rc.innerHTML=`<div class="v2-rcin"><div class="v2-rctop"><button class="v2-rcback" data-done="1" aria-label="Kembali, simpan pilihan penerima"><i class="fa-solid fa-chevron-left"></i></button><span class="v2-gt"><b>Penerima</b><small>To = penerima utama · CC = tembusan</small></span></div><input id="v2rcq" placeholder="Cari kontak" autocomplete="off" value="${esc2(rcQ)}" aria-label="Cari kontak"><span class="v2-h3">Grup</span>${groupChips()}<div class="v2-list" style="margin-top:12px">${rows||'<div class="v2-empty"><p>Tidak ada kontak.</p></div>'}</div></div><div class="v2-rcbar"><button class="v2-btn v2-p" data-done="1">Selesai: ${nTo} To, ${nCc} CC</button></div>`;
   const inp=g('v2rcq');inp.oninput=()=>{rcQ=inp.value;const pos=inp.selectionStart;rcRender();const n=g('v2rcq');n.focus();n.setSelectionRange(pos,pos)}}
 function openRc(){rcKey=RK();rcQ='';rcRender();rc.classList.remove('hide')}
 function closeRc(){
@@ -3297,7 +3471,7 @@ window.v2Back=()=>{if(window.v2FindBack&&window.v2FindBack())return true;if(!rc.
   const bg=g('bgSeg');if(!bg)return;
   const lab=bg.previousElementSibling;
   const wrap=document.createElement('div');
-  wrap.innerHTML='<div class="mut" style="margin-top:16px">Gaya</div><div class="thm" id="gayaSeg"><button data-g="padat"><span>Padat</span></button><button data-g="tenang"><span>Tenang</span></button><button data-g="mint"><span>Mint</span></button></div>';
+  wrap.innerHTML='<div class="mut" style="margin-top:16px">Gaya</div><div class="thm" id="gayaSeg"><button data-g="padat"><span>Padat</span></button><button data-g="tenang"><span>Tenang</span></button><button data-g="mint"><span>Mint</span></button></div><div class="mut" style="margin-top:6px">Gaya mengatur bentuk kartu dan bayangan. Memilih gaya juga mengganti warna aksen.</div>';
   lab.parentNode.insertBefore(wrap,lab);
   const paint=()=>wrap.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===D.gaya));
   paint();
@@ -3342,6 +3516,30 @@ function askDelRow(v){
   if(!cfg)return;
   confirmBox(cfg.t,cfg.m,'Hapus',()=>{cfg.run();save();renderBeranda();toast('Dihapus')})}
 window.askDelRow=askDelRow;
+/* menu ⋮ di Beranda: ubah nama / hapus (pengganti geser yang tersembunyi) */
+function rowMenu(v){
+  const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);
+  const sc=k==='sc'?D.shortcuts.find(x=>x.id===id):null;
+  const t=k==='sc'?(sc?sc.name||scLabel(sc):'Pintasan'):k==='ev'?((D.events.find(x=>x.id===id)||{}).name||'Event Sponsor'):'SPH tersimpan';
+  g('dTitle').textContent=t;g('dErr').textContent='';
+  g('dBody').innerHTML=`<div class="v2-menu">${sc?`<button data-m="ren">${fa('pen')}<span>Ubah nama pintasan</span></button>`:''}<button data-m="del" class="v2-mdel">${fa('trash')}<span>Hapus</span></button></div>`;
+  g('dOk').style.display='none';g('dNo').textContent='Tutup';g('dNo').onclick=()=>g('dlg').close();
+  g('dBody').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;g('dlg').close();
+    if(b.dataset.m==='del')return askDelRow(v);
+    ask('Ubah nama pintasan',[{label:'Nama',val:sc.name||scLabel(sc)}],x=>{if(!x[0])return'Isi nama';sc.name=x[0];save();renderBeranda();toast('Nama pintasan diubah')})};
+  g('dlg').showModal()}
+/* ganti nama di Pengaturan ikut memperbarui pintasan, grup, dan event (dipanggil dari mesin) */
+window.v2Rename=function(k,o,n,brand){
+  const sw=a=>Array.isArray(a)?a.map(x=>x===o?n:x):a;
+  D.shortcuts.forEach(s=>{
+    if(k==='c'){s.to=sw(s.to);s.cc=sw(s.cc)}
+    else if(k==='b'&&s.brand===o)s.brand=n;
+    else if(k==='j'&&s.jenis===o)s.jenis=n;
+    else if(k==='r'&&s.rs===o)s.rs=n;
+    else if(k==='i'&&s.brand===brand)(s.items||[]).forEach(i=>{if(i.item===o)i.item=n});
+    if(s.name&&(k==='b'||k==='j'||k==='r'))s.name=s.name.split(' · ').map(x=>x===o?n:x).join(' · ')});
+  if(k==='c'){D.groups.forEach(gr=>{gr.names=sw(gr.names)});D.events.forEach(ev=>{if(ev.rcp&&Object.prototype.hasOwnProperty.call(ev.rcp,o)){ev.rcp[n]=ev.rcp[o];delete ev.rcp[o]}})}};
+
 (function(){
   const host=g('vHome');let sx=0,sy=0,el=null,dx=0,moving=false;
   host.addEventListener('touchstart',e=>{el=e.target.closest('.v2-strip,[data-del]');if(!el)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;moving=false},{passive:true});
@@ -3359,13 +3557,14 @@ window.clearDraft=clearDraft;
   const root=g('vData');if(!root)return;
   const ds=[...root.querySelectorAll(':scope > details.dsec')];
   const by=t=>ds.find(d=>d.querySelector('summary').textContent.trim().startsWith(t));
-  const plan=[['Tampilan &amp; bahasa','palette',['Tampilan','Bahasa']],['Data kerja','database',['Kontak Penerima','Merk','Jenis Order','Kategori Barang','Rumah Sakit','Format Subjek','Kalimat Isi Email']],['Pengiriman','paper-plane',['Data PO','Folder Lampiran']]];
-  plan.forEach(([title,icon,names])=>{
+  const plan=[['Tampilan &amp; bahasa','palette',['Tampilan','Bahasa'],'Tema, warna, gaya, bahasa'],['Data kerja','database',['Kontak Penerima','Merk','Jenis Order','Kategori Barang','Rumah Sakit','Format Subjek','Kalimat Isi Email'],'Kontak, merk, barang, RS, subjek, isi email'],['Pengiriman','paper-plane',['Data PO','Folder Lampiran'],'Pencatatan PO dan folder lampiran']];
+  plan.forEach(([title,icon,names,sub])=>{
     const parts=names.map(by).filter(Boolean);if(parts.length<2)return;
     const w=document.createElement('details');w.className='card dsec v2g';
-    w.innerHTML=`<summary><i class="fa-solid fa-${icon}"></i> ${title} <i class="fa-solid fa-chevron-down c"></i></summary><div class="in"></div>`;
+    w.innerHTML=`<summary><i class="fa-solid fa-${icon}"></i> <span class="v2-gt">${title}<small>${sub}</small></span> <i class="fa-solid fa-chevron-down c"></i></summary><div class="in"></div>`;
     parts[0].parentNode.insertBefore(w,parts[0]);
-    parts.forEach(d=>w.querySelector('.in').appendChild(d))});
+    parts.forEach(d=>w.querySelector('.in').appendChild(d));
+    if(parts.length<=2)parts.forEach(d=>{d.open=true});else parts[0].open=true});
 })();
 
 /* ---------- grup penerima ---------- */
@@ -3789,7 +3988,11 @@ async function sync(force){
   catch(er){}
   busy=false}
 window.v2RemSync=sync;
-if(supported()){sync(true);setInterval(()=>{if(!document.hidden)sync()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(true)})}
+/* hemat baterai: tidak lagi memeriksa tiap 3 detik; sinkron hanya setelah data disimpan (jeda 1,5 dtk) dan saat aplikasi dibuka lagi */
+let remT=0;
+if(supported()){sync(true);
+  (window.__saveHooks=window.__saveHooks||[]).push(()=>{clearTimeout(remT);remT=setTimeout(()=>{if(!document.hidden)sync()},1500)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(remT);sync()}else sync(true)})}
 
 /* ---------- izin ---------- */
 async function ensurePerm(){
